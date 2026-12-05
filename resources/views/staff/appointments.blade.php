@@ -1,5 +1,5 @@
 @php
-    $inputClass = 'mt-1.5 w-full rounded-sm border border-slate-300 bg-white px-3 py-2.5 text-sm placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900 disabled:bg-slate-100 disabled:text-slate-400';
+    $inputClass = 'mt-1.5 w-full rounded-md border border-slate-300 bg-white px-3 py-2.5 text-sm placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand disabled:bg-brand-light/70 disabled:text-slate-400';
     $labelClass = 'block text-[11px] font-bold uppercase tracking-wider text-slate-500';
     $icon = 'size-5 fill-none stroke-current stroke-[1.75]';
     $weekdays = [1 => 'Monday', 2 => 'Tuesday', 3 => 'Wednesday', 4 => 'Thursday', 5 => 'Friday', 6 => 'Saturday', 7 => 'Sunday'];
@@ -12,12 +12,12 @@
     // Staff see "Scheduled"; the database value is "Confirmed".
     $apptStyle = [
         'Confirmed' => 'border-slate-200 border-l-slate-400 bg-white',
-        'Completed' => 'border-slate-200 border-l-slate-900 bg-slate-100',
+        'Completed' => 'border-slate-200 border-l-slate-900 bg-brand-light/70',
         'Cancelled' => 'border-dashed border-slate-300 border-l-slate-300 bg-white text-slate-400',
     ];
     $badgeStyle = [
         'Confirmed' => 'bg-slate-500 text-white',
-        'Completed' => 'bg-slate-900 text-white',
+        'Completed' => 'bg-brand text-white',
         'Cancelled' => 'border border-slate-300 bg-white text-slate-500',
     ];
 
@@ -52,21 +52,21 @@
     <section class="mx-auto max-w-6xl px-6 pb-12 pt-14">
         <div class="flex flex-wrap items-end justify-between gap-6">
             <div>
-                <p class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <p class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-accent">
                     <span class="inline-block size-2 border border-slate-500"></span>Appointment &amp; schedule management
                 </p>
-                <h1 class="mt-5 text-5xl font-extrabold tracking-tight">Appointments</h1>
+                <h1 class="text-brand-dark mt-5 text-5xl font-extrabold tracking-tight">Appointments</h1>
                 <p class="mt-2 text-slate-500">Appointments are scheduled automatically. View the schedule and set clinic availability.</p>
             </div>
 
             <div class="flex flex-wrap gap-3">
                 <button type="button" data-toggle="settings-panel" aria-expanded="{{ $openSettings ? 'true' : 'false' }}"
-                    class="flex items-center gap-2 rounded-sm border border-slate-900 px-5 py-3 text-xs font-bold uppercase tracking-wider hover:bg-slate-50">
+                    class="flex items-center gap-2 rounded-md border border-brand px-5 py-3 text-xs font-bold uppercase tracking-wider hover:bg-brand-light/40">
                     Slot settings
                     <svg viewBox="0 0 24 24" class="{{ $icon }} size-4" aria-hidden="true">{!! $icons['chevron-down'] !!}</svg>
                 </button>
                 <button type="button" data-toggle="new-panel" aria-expanded="{{ $openNew ? 'true' : 'false' }}"
-                    class="flex items-center gap-2 rounded-sm bg-slate-900 px-5 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-slate-800">
+                    class="flex items-center gap-2 rounded-md bg-brand px-5 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-brand-dark">
                     <svg viewBox="0 0 24 24" class="{{ $icon }} size-4" aria-hidden="true">{!! $icons['plus'] !!}</svg>
                     New appointment
                 </button>
@@ -75,7 +75,7 @@
 
         <div id="appt-flash">
             @if (session('status'))
-                <div class="mt-6 border border-slate-300 bg-slate-50 px-4 py-3 text-sm" role="status">{{ session('status') }}</div>
+                <div class="mt-6 border border-slate-300 bg-brand-light/40 px-4 py-3 text-sm" role="status">{{ session('status') }}</div>
             @endif
             @if (session('warning'))
                 <div class="mt-4 border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="alert">{{ session('warning') }}</div>
@@ -150,7 +150,7 @@
                 </div>
 
                 <div class="md:col-span-2">
-                    <button type="submit" class="rounded-sm bg-slate-900 px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-slate-800">
+                    <button type="submit" class="rounded-md bg-brand px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-brand-dark">
                         Create appointment
                     </button>
                 </div>
@@ -179,7 +179,7 @@
                     @endif
 
                     <div class="border border-slate-200">
-                        <div class="flex items-center gap-3 bg-slate-50 px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                        <div class="flex items-center gap-3 bg-brand-light/40 px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
                             <span class="w-24">Day</span><span>Hours</span><span class="ml-auto">Open</span>
                         </div>
 
@@ -187,22 +187,22 @@
                             @php $isOpen = $hoursSubmitted ? (bool) old('hours.'.$d.'.open') : $hours[$d]['open']; @endphp
                             <div class="flex items-center gap-3 border-t border-slate-200 px-4 py-3" data-hours-row>
                                 <span class="w-24 text-sm font-semibold">{{ $name }}</span>
-                                <input type="time" name="hours[{{ $d }}][opens]" value="{{ old('hours.'.$d.'.opens', $hours[$d]['opens']) }}" aria-label="{{ $name }} opens" class="w-28 rounded-sm border border-slate-300 px-2 py-1.5 text-sm">
+                                <input type="time" name="hours[{{ $d }}][opens]" value="{{ old('hours.'.$d.'.opens', $hours[$d]['opens']) }}" aria-label="{{ $name }} opens" class="w-28 rounded-md border border-slate-300 px-2 py-1.5 text-sm">
                                 <span class="text-xs text-slate-500">to</span>
-                                <input type="time" name="hours[{{ $d }}][closes]" value="{{ old('hours.'.$d.'.closes', $hours[$d]['closes']) }}" aria-label="{{ $name }} closes" class="w-28 rounded-sm border border-slate-300 px-2 py-1.5 text-sm">
+                                <input type="time" name="hours[{{ $d }}][closes]" value="{{ old('hours.'.$d.'.closes', $hours[$d]['closes']) }}" aria-label="{{ $name }} closes" class="w-28 rounded-md border border-slate-300 px-2 py-1.5 text-sm">
 
                                 <label class="relative ml-auto inline-flex cursor-pointer items-center" title="{{ $name }} open">
                                     <input type="checkbox" name="hours[{{ $d }}][open]" value="1" class="peer sr-only" @checked($isOpen)>
-                                    <span class="h-6 w-11 rounded-full bg-slate-300 transition-colors peer-checked:bg-slate-900 peer-focus-visible:ring-2 peer-focus-visible:ring-slate-900 peer-focus-visible:ring-offset-2"></span>
+                                    <span class="h-6 w-11 rounded-full bg-slate-300 transition-colors peer-checked:bg-brand peer-focus-visible:ring-2 peer-focus-visible:ring-brand peer-focus-visible:ring-offset-2"></span>
                                     <span class="absolute left-0.5 top-0.5 size-5 rounded-full bg-white transition-transform peer-checked:translate-x-5"></span>
                                 </label>
                             </div>
                         @endforeach
                     </div>
 
-                    <div class="mt-4 flex items-center justify-between bg-slate-100 px-4 py-3 text-sm">
+                    <div class="mt-4 flex items-center justify-between bg-brand-light/70 px-4 py-3 text-sm">
                         <label for="slot-minutes" class="font-semibold">Default slot length</label>
-                        <select id="slot-minutes" name="slot_minutes" class="rounded-sm border border-slate-300 bg-white px-3 py-1.5 text-sm">
+                        <select id="slot-minutes" name="slot_minutes" class="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm">
                             @foreach ([10, 15, 20, 30, 45, 60] as $minutes)
                                 <option value="{{ $minutes }}" @selected((int) old('slot_minutes', $slotMinutes) === $minutes)>{{ $minutes }} minutes</option>
                             @endforeach
@@ -211,7 +211,7 @@
 
                     <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-5">
                         <p class="text-xs text-slate-500">Changes apply to what pet owners see when booking. Existing appointments are not moved.</p>
-                        <button type="submit" class="rounded-sm bg-slate-900 px-6 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-slate-800">
+                        <button type="submit" class="rounded-md bg-brand px-6 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-brand-dark">
                             Save availability
                         </button>
                     </div>
@@ -257,7 +257,7 @@
                         </div>
 
                         <label class="flex items-center gap-2 text-sm text-slate-600">
-                            <input type="checkbox" id="block-all-day" name="all_day" value="1" class="size-4 rounded-sm border-slate-300 accent-slate-900" @checked($blockAllDay)>
+                            <input type="checkbox" id="block-all-day" name="all_day" value="1" class="size-4 rounded-md border-slate-300 accent-brand" @checked($blockAllDay)>
                             All day
                         </label>
 
@@ -266,7 +266,7 @@
                             <div class="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm text-slate-600">
                                 @foreach ($shortDays as $d => $short)
                                     <label class="flex items-center gap-1.5">
-                                        <input type="checkbox" name="repeat_days[]" value="{{ $d }}" class="size-4 rounded-sm border-slate-300 accent-slate-900" @checked(in_array($d, array_map('intval', $blockRepeat), true))>
+                                        <input type="checkbox" name="repeat_days[]" value="{{ $d }}" class="size-4 rounded-md border-slate-300 accent-brand" @checked(in_array($d, array_map('intval', $blockRepeat), true))>
                                         {{ $short }}
                                     </label>
                                 @endforeach
@@ -274,7 +274,7 @@
                         </fieldset>
 
                         <div class="flex items-center gap-4">
-                            <button type="submit" class="flex-1 rounded-sm border border-slate-900 px-6 py-3.5 text-xs font-bold uppercase tracking-wider hover:bg-slate-50">
+                            <button type="submit" class="flex-1 rounded-md border border-brand px-6 py-3.5 text-xs font-bold uppercase tracking-wider hover:bg-brand-light/40">
                                 {{ $editBlock ? 'Save changes' : 'Block this time' }}
                             </button>
                             @if ($editBlock)
@@ -296,7 +296,7 @@
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="font-semibold text-red-700 underline underline-offset-4 hover:text-red-900"
-                                            onclick="return confirm('Remove this block? Those times become bookable again.')">Remove</button>
+                                            data-confirm="Remove this block? Those times become bookable again." data-confirm-ok="Remove">Remove</button>
                                     </form>
                                 </div>
                             </li>
@@ -315,7 +315,7 @@
                 <dd class="mt-2 text-3xl font-bold">{{ $stats['scheduled'] }}</dd>
             </div>
             <div class="px-6 py-5">
-                <dt class="flex items-center gap-2 text-sm text-slate-500"><span class="inline-block size-2.5 bg-slate-900"></span>Completed</dt>
+                <dt class="flex items-center gap-2 text-sm text-slate-500"><span class="inline-block size-2.5 bg-brand"></span>Completed</dt>
                 <dd class="mt-2 text-3xl font-bold">{{ $stats['completed'] }}</dd>
             </div>
             <div class="px-6 py-5">
@@ -326,12 +326,12 @@
     </section>
 
     {{-- ============ Calendar / details + recent ============ --}}
-    <section class="border-t border-slate-200 bg-slate-50">
+    <section class="border-t border-slate-200 bg-brand-light/40">
         <div class="mx-auto max-w-6xl px-6 py-14">
-            <p class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+            <p class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-accent">
                 <span class="inline-block size-2 border border-slate-500"></span>Schedule
             </p>
-            <h2 class="mt-4 text-3xl font-extrabold tracking-tight">Calendar &amp; recent appointments</h2>
+            <h2 class="text-brand-dark mt-4 text-3xl font-extrabold tracking-tight">Calendar &amp; recent appointments</h2>
 
             <div id="appt-calendar" class="mt-8 border border-slate-200 bg-white p-6 transition-opacity sm:p-8">
 
@@ -349,7 +349,7 @@
                     @endphp
 
                     <div class="flex items-center gap-4">
-                        <a href="{{ $calUrl() }}" class="flex size-10 items-center justify-center border border-slate-300 hover:border-slate-900" aria-label="Back to calendar">
+                        <a href="{{ $calUrl() }}" class="flex size-10 items-center justify-center border border-slate-300 hover:border-brand" aria-label="Back to calendar">
                             <svg viewBox="0 0 24 24" class="{{ $icon }} size-4" aria-hidden="true">{!! $icons['chevron-left'] !!}</svg>
                         </a>
                         <h3 class="text-xl font-bold">Appointment details</h3>
@@ -359,7 +359,7 @@
                         @if ($pet->photo_url)
                             <img src="{{ $pet->photo_url }}" alt="{{ $pet->pet_name }}" class="size-16 rounded-full border border-slate-200 object-cover">
                         @else
-                            <span class="flex size-16 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-slate-500">
+                            <span class="flex size-16 items-center justify-center rounded-full border border-slate-200 bg-brand-light/40 text-slate-500">
                                 <svg viewBox="0 0 24 24" class="{{ $icon }} size-7" aria-hidden="true">{!! $icons['paw'] !!}</svg>
                             </span>
                         @endif
@@ -367,7 +367,7 @@
                             <p class="text-2xl font-bold">{{ $pet->pet_name }}</p>
                             <p class="mt-0.5 text-sm text-slate-500">{{ $petLine }}</p>
                         </div>
-                        <span class="ml-auto rounded-sm px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider {{ $badgeStyle[$selected->status] ?? $badgeStyle['Confirmed'] }}">{{ $selected->status_label }}</span>
+                        <span class="ml-auto rounded-md px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider {{ $badgeStyle[$selected->status] ?? $badgeStyle['Confirmed'] }}">{{ $selected->status_label }}</span>
                     </div>
 
                     <dl class="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-3">
@@ -403,14 +403,14 @@
                         @if (! empty($selected->symptoms))
                             <div class="mt-2 flex flex-wrap gap-2">
                                 @foreach ($selected->symptoms as $symptom)
-                                    <span class="rounded-sm border border-slate-300 px-2.5 py-1 text-xs">{{ $symptom }}</span>
+                                    <span class="rounded-md border border-slate-300 px-2.5 py-1 text-xs">{{ $symptom }}</span>
                                 @endforeach
                             </div>
                         @endif
                         @if ($selected->symptom_notes)
-                            <p class="mt-2 bg-slate-100 px-4 py-3 text-sm text-slate-700">{{ $selected->symptom_notes }}</p>
+                            <p class="mt-2 bg-brand-light/70 px-4 py-3 text-sm text-slate-700">{{ $selected->symptom_notes }}</p>
                         @elseif (empty($selected->symptoms))
-                            <p class="mt-2 bg-slate-100 px-4 py-3 text-sm text-slate-500">No notes from the owner.</p>
+                            <p class="mt-2 bg-brand-light/70 px-4 py-3 text-sm text-slate-500">No notes from the owner.</p>
                         @endif
                     </div>
 
@@ -429,8 +429,8 @@
                                         @endif
                                         @class([
                                             'w-full px-4 py-3.5 text-xs font-bold uppercase tracking-wider',
-                                            'bg-slate-900 text-white' => $selected->status === $value,
-                                            'hover:bg-slate-50' => $selected->status !== $value,
+                                            'bg-brand text-white' => $selected->status === $value,
+                                            'hover:bg-brand-light/40' => $selected->status !== $value,
                                         ])>{{ $text }}</button>
                                 </form>
                             @endforeach
@@ -440,11 +440,11 @@
                     <div class="mt-4 flex flex-wrap gap-3">
                         <button type="button" data-toggle="reschedule-panel" aria-expanded="{{ $openReschedule ? 'true' : 'false' }}"
                             @disabled($selected->status !== 'Confirmed')
-                            class="rounded-sm border border-slate-900 px-4 py-2.5 text-xs font-bold uppercase tracking-wider hover:bg-slate-50 disabled:cursor-not-allowed disabled:border-slate-300 disabled:text-slate-400 disabled:hover:bg-white">
+                            class="rounded-md border border-brand px-4 py-2.5 text-xs font-bold uppercase tracking-wider hover:bg-brand-light/40 disabled:cursor-not-allowed disabled:border-slate-300 disabled:text-slate-400 disabled:hover:bg-white">
                             Reschedule
                         </button>
                         <a href="{{ route('staff.patients', ['patient' => $pet->pet_id]) }}"
-                            class="rounded-sm border border-slate-900 px-4 py-2.5 text-xs font-bold uppercase tracking-wider hover:bg-slate-50">
+                            class="rounded-md border border-brand px-4 py-2.5 text-xs font-bold uppercase tracking-wider hover:bg-brand-light/40">
                             Open patient record
                         </a>
                     </div>
@@ -452,7 +452,7 @@
                         <p class="mt-2 text-xs text-slate-500">Only scheduled appointments can be rescheduled.</p>
                     @endif
 
-                    <div id="reschedule-panel" @class(['mt-5 border border-slate-200 bg-slate-50 p-5', 'hidden' => ! $openReschedule])>
+                    <div id="reschedule-panel" @class(['mt-5 border border-slate-200 bg-brand-light/40 p-5', 'hidden' => ! $openReschedule])>
                         <p class="text-sm font-semibold">Move to another time</p>
                         <p class="mt-1 text-xs text-slate-500">The old slot opens up again and the owner is notified by email and SMS.</p>
 
@@ -479,7 +479,7 @@
                                     <option value="">Pick a date first</option>
                                 </select>
                             </div>
-                            <button type="submit" class="rounded-sm bg-slate-900 px-5 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-slate-800">Move appointment</button>
+                            <button type="submit" class="rounded-md bg-brand px-5 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-brand-dark">Move appointment</button>
                             <p class="text-xs text-slate-500 sm:col-span-3" data-slot-hint></p>
                         </form>
                     </div>
@@ -487,23 +487,23 @@
                     {{-- ---------- Calendar toolbar ---------- --}}
                     <div class="flex flex-wrap items-center justify-between gap-4">
                         <div class="flex items-center gap-2">
-                            <a href="{{ route('staff.appointments', ['view' => $view, 'date' => $prev->toDateString()]) }}" class="flex size-10 items-center justify-center border border-slate-300 hover:border-slate-900" aria-label="Previous">
+                            <a href="{{ route('staff.appointments', ['view' => $view, 'date' => $prev->toDateString()]) }}" class="flex size-10 items-center justify-center border border-slate-300 hover:border-brand" aria-label="Previous">
                                 <svg viewBox="0 0 24 24" class="{{ $icon }} size-4" aria-hidden="true">{!! $icons['chevron-left'] !!}</svg>
                             </a>
                             <span class="min-w-44 px-3 text-center font-semibold">{{ $label }}</span>
-                            <a href="{{ route('staff.appointments', ['view' => $view, 'date' => $next->toDateString()]) }}" class="flex size-10 items-center justify-center border border-slate-300 hover:border-slate-900" aria-label="Next">
+                            <a href="{{ route('staff.appointments', ['view' => $view, 'date' => $next->toDateString()]) }}" class="flex size-10 items-center justify-center border border-slate-300 hover:border-brand" aria-label="Next">
                                 <svg viewBox="0 0 24 24" class="{{ $icon }} size-4" aria-hidden="true">{!! $icons['chevron-right'] !!}</svg>
                             </a>
-                            <a href="{{ route('staff.appointments', ['view' => $view]) }}" class="border border-slate-300 px-3 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-500 hover:border-slate-900 hover:text-slate-900">Today</a>
+                            <a href="{{ route('staff.appointments', ['view' => $view]) }}" class="border border-slate-300 px-3 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-500 hover:border-brand hover:text-brand">Today</a>
                         </div>
 
                         <div class="flex gap-2 text-sm">
                             @foreach (['day' => 'Day', 'week' => 'Week', 'month' => 'Month'] as $key => $text)
                                 <a href="{{ route('staff.appointments', ['view' => $key, 'date' => $date->toDateString()]) }}"
                                     @class([
-                                        'rounded-sm border px-4 py-2',
-                                        'border-slate-900 bg-slate-900 text-white' => $view === $key,
-                                        'border-slate-200 text-slate-500 hover:text-slate-900' => $view !== $key,
+                                        'rounded-md border px-4 py-2',
+                                        'border-brand bg-brand text-white' => $view === $key,
+                                        'border-slate-200 text-slate-500 hover:text-brand' => $view !== $key,
                                     ])>{{ $text }}</a>
                             @endforeach
                         </div>
@@ -514,13 +514,13 @@
                         <div class="mt-6 border border-slate-200">
                             @foreach ($rows as $row)
                                 <div class="grid grid-cols-[5.5rem_1fr] border-t border-slate-200 first:border-t-0">
-                                    <div class="border-r border-slate-200 bg-slate-50 px-3 py-3 text-xs font-semibold text-slate-500">
+                                    <div class="border-r border-slate-200 bg-brand-light/40 px-3 py-3 text-xs font-semibold text-slate-500">
                                         {{ $row['time'] ? $t12($row['time']) : '' }}
                                     </div>
                                     <div class="min-w-0 p-2">
                                         @if ($row['type'] === 'appointment')
                                             @php $a = $row['appointment']; @endphp
-                                            <a href="{{ $detailUrl($a) }}" class="block border border-l-4 px-3 py-2.5 hover:border-slate-900 {{ $apptStyle[$a->status] ?? $apptStyle['Confirmed'] }}">
+                                            <a href="{{ $detailUrl($a) }}" class="block border border-l-4 px-3 py-2.5 hover:border-brand {{ $apptStyle[$a->status] ?? $apptStyle['Confirmed'] }}">
                                                 <span class="flex items-center justify-between gap-3">
                                                     <span @class(['text-sm font-semibold', 'line-through' => $a->status === 'Cancelled'])>{{ $a->pet->pet_name }} · {{ $a->purpose }}</span>
                                                     @if ($a->status !== 'Confirmed')
@@ -532,11 +532,11 @@
                                         @elseif ($row['type'] === 'open')
                                             <p class="px-2 py-2 text-sm text-slate-400">Open slot</p>
                                         @elseif ($row['type'] === 'blocked')
-                                            <p class="bg-slate-100 px-3 py-2.5 text-sm text-slate-500">
+                                            <p class="bg-brand-light/70 px-3 py-2.5 text-sm text-slate-500">
                                                 Blocked · {{ $row['block']->reason }} ({{ $row['block']->time_label }})
                                             </p>
                                         @else
-                                            <p class="bg-slate-100 px-3 py-2.5 text-sm italic text-slate-500">Clinic closed</p>
+                                            <p class="bg-brand-light/70 px-3 py-2.5 text-sm italic text-slate-500">Clinic closed</p>
                                         @endif
                                     </div>
                                 </div>
@@ -549,13 +549,13 @@
                                 <div class="min-h-36 border border-slate-200">
                                     <a href="{{ route('staff.appointments', ['view' => 'day', 'date' => $day['date']->toDateString()]) }}"
                                         @class([
-                                            'block border-b border-slate-200 px-3 py-2 text-xs font-bold uppercase tracking-wider hover:text-slate-900',
-                                            'bg-slate-900 text-white hover:text-white' => $day['date']->isToday(),
-                                            'bg-slate-50 text-slate-500' => ! $day['date']->isToday(),
+                                            'block border-b border-slate-200 px-3 py-2 text-xs font-bold uppercase tracking-wider hover:text-brand',
+                                            'bg-brand text-white hover:text-white' => $day['date']->isToday(),
+                                            'bg-brand-light/40 text-slate-500' => ! $day['date']->isToday(),
                                         ])>{{ $day['date']->format('D j') }}</a>
                                     <div class="space-y-2 p-2">
                                         @forelse ($day['appointments'] as $a)
-                                            <a href="{{ $detailUrl($a) }}" class="block border border-l-4 px-2 py-1.5 text-xs hover:border-slate-900 {{ $apptStyle[$a->status] ?? $apptStyle['Confirmed'] }}">
+                                            <a href="{{ $detailUrl($a) }}" class="block border border-l-4 px-2 py-1.5 text-xs hover:border-brand {{ $apptStyle[$a->status] ?? $apptStyle['Confirmed'] }}">
                                                 <span class="font-semibold">{{ $a->time_label }}</span>
                                                 <span class="block truncate">{{ $a->pet->pet_name }} · {{ $a->purpose }}</span>
                                             </a>
@@ -570,7 +570,7 @@
                         {{-- ---------- Month ---------- --}}
                         <div class="mt-6 overflow-x-auto">
                             <div class="min-w-[44rem]">
-                                <div class="grid grid-cols-7 border border-b-0 border-slate-200 bg-slate-50 text-center text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                <div class="grid grid-cols-7 border border-b-0 border-slate-200 bg-brand-light/40 text-center text-[11px] font-bold uppercase tracking-wider text-slate-500">
                                     @foreach ($shortDays as $short)
                                         <div class="py-2">{{ $short }}</div>
                                     @endforeach
@@ -579,21 +579,21 @@
                                     @foreach ($weeks as $week)
                                         <div class="grid grid-cols-7">
                                             @foreach ($week as $day)
-                                                <div @class(['min-h-28 border-b border-r border-slate-200 p-1.5', 'bg-slate-50' => ! $day['inMonth'] || $day['closed']])>
+                                                <div @class(['min-h-28 border-b border-r border-slate-200 p-1.5', 'bg-brand-light/40' => ! $day['inMonth'] || $day['closed']])>
                                                     <a href="{{ route('staff.appointments', ['view' => 'day', 'date' => $day['date']->toDateString()]) }}"
                                                         @class([
                                                             'inline-flex size-6 items-center justify-center text-xs font-semibold hover:underline',
-                                                            'rounded-full bg-slate-900 text-white' => $day['date']->isToday(),
+                                                            'rounded-full bg-brand text-white' => $day['date']->isToday(),
                                                             'text-slate-400' => ! $day['inMonth'] && ! $day['date']->isToday(),
                                                         ])>{{ $day['date']->day }}</a>
                                                     <div class="mt-1 space-y-1">
                                                         @foreach ($day['appointments']->take(3) as $a)
-                                                            <a href="{{ $detailUrl($a) }}" class="block truncate border-l-4 px-1.5 py-0.5 text-[11px] hover:bg-slate-100 {{ ['Confirmed' => 'border-slate-400', 'Completed' => 'border-slate-900 bg-slate-100', 'Cancelled' => 'border-slate-300 text-slate-400 line-through'][$a->status] ?? 'border-slate-400' }}">
+                                                            <a href="{{ $detailUrl($a) }}" class="block truncate border-l-4 px-1.5 py-0.5 text-[11px] hover:bg-brand-light/70 {{ ['Confirmed' => 'border-slate-400', 'Completed' => 'border-brand bg-brand-light/70', 'Cancelled' => 'border-slate-300 text-slate-400 line-through'][$a->status] ?? 'border-slate-400' }}">
                                                                 {{ $a->time_label }} {{ $a->pet->pet_name }}
                                                             </a>
                                                         @endforeach
                                                         @if ($day['appointments']->count() > 3)
-                                                            <a href="{{ route('staff.appointments', ['view' => 'day', 'date' => $day['date']->toDateString()]) }}" class="block px-1.5 text-[11px] font-semibold text-slate-500 hover:text-slate-900">+{{ $day['appointments']->count() - 3 }} more</a>
+                                                            <a href="{{ route('staff.appointments', ['view' => 'day', 'date' => $day['date']->toDateString()]) }}" class="block px-1.5 text-[11px] font-semibold text-slate-500 hover:text-brand">+{{ $day['appointments']->count() - 3 }} more</a>
                                                         @endif
                                                     </div>
                                                 </div>
@@ -607,7 +607,7 @@
 
                     <ul class="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-xs text-slate-500">
                         <li class="flex items-center gap-2"><span class="inline-block size-2.5 bg-slate-400"></span>Scheduled</li>
-                        <li class="flex items-center gap-2"><span class="inline-block size-2.5 bg-slate-900"></span>Completed</li>
+                        <li class="flex items-center gap-2"><span class="inline-block size-2.5 bg-brand"></span>Completed</li>
                         <li class="flex items-center gap-2"><span class="inline-block size-2.5 border border-dashed border-slate-500"></span>Cancelled</li>
                         <li class="flex items-center gap-2"><span class="inline-block size-2.5 bg-slate-200"></span>Blocked / closed</li>
                     </ul>
@@ -630,7 +630,7 @@
                     @forelse ($recent as $a)
                         <li>
                             <a href="{{ route('staff.appointments', ['view' => 'day', 'date' => $a->appointment_date->toDateString(), 'appointment' => $a->appointment_id]) }}"
-                                class="grid items-center gap-2 py-4 hover:bg-slate-50 sm:grid-cols-[1.2fr_1fr_auto] sm:gap-6">
+                                class="grid items-center gap-2 py-4 hover:bg-brand-light/40 sm:grid-cols-[1.2fr_1fr_auto] sm:gap-6">
                                 <span class="min-w-0">
                                     <span class="block font-semibold">{{ $a->pet->owner->full_name }}</span>
                                     <span class="block truncate text-sm text-slate-500">{{ $a->pet->pet_name }} · {{ $a->pet->breed ?: $a->pet->species }} · {{ $a->purpose }}</span>
@@ -639,7 +639,7 @@
                                     <svg viewBox="0 0 24 24" class="{{ $icon }} size-4 text-slate-500" aria-hidden="true">{!! $icons['calendar'] !!}</svg>
                                     {{ $a->starts_at->format('D, M j') }} · {{ $a->time_label }}
                                     @if ($a->status === 'Cancelled')
-                                        <span class="rounded-sm border border-slate-300 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-500">Cancelled</span>
+                                        <span class="rounded-md border border-slate-300 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-500">Cancelled</span>
                                     @endif
                                 </span>
                                 <span class="text-sm text-slate-500 sm:w-28 sm:text-right">{{ $a->created_at->diffForHumans() }}</span>
@@ -800,12 +800,7 @@
                 var form = e.target;
                 if (!(form instanceof HTMLFormElement)) return;
 
-                var message = e.submitter && e.submitter.dataset.confirm;
-                if (message && !window.confirm(message)) {
-                    e.preventDefault();
-                    return;
-                }
-
+                // data-confirm questions are asked first by the site-wide dialog (resources/js/app.js)
                 var inNew = form.closest('#new-panel');
                 if (!inNew && !form.closest('#appt-calendar')) return; // Slot Settings forms reload the page as before
 

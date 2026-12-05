@@ -11,13 +11,13 @@
 
     if ($isEvent) {
         $label = 'text-[10px] font-bold uppercase tracking-wider text-slate-500';
-        $primary = 'rounded-sm bg-slate-900 px-8 py-3 text-[11px] font-bold uppercase tracking-wider text-white hover:bg-slate-800';
-        $outline = 'rounded-sm border border-slate-900 px-6 py-3 text-[11px] font-bold uppercase tracking-wider hover:bg-slate-50';
+        $primary = 'rounded-md bg-brand px-8 py-3 text-[11px] font-bold uppercase tracking-wider text-white hover:bg-brand-dark';
+        $outline = 'rounded-md border border-brand px-6 py-3 text-[11px] font-bold uppercase tracking-wider hover:bg-brand-light/40';
         $pill = match ($state) {
             'Open' => 'border-green-600 bg-green-50 text-green-800',
             'Full' => 'border-yellow-500 bg-yellow-50 text-yellow-800',
             'Cancelled' => 'border-red-600 bg-red-50 text-red-800',
-            default => 'border-slate-400 bg-slate-100 text-slate-600',
+            default => 'border-slate-400 bg-brand-light/70 text-slate-600',
         };
         $places = $slotsLeft === null ? 'Unlimited' : $slotsLeft . ' ' . \Illuminate\Support\Str::plural('place', $slotsLeft) . ' left';
         $oldPets = array_map('intval', (array) old('pets', []));
@@ -28,16 +28,16 @@
 
 @if ($isEvent)
     {{-- ============ THE EVENT ============ --}}
-    <section class="border-b border-slate-300 bg-slate-100">
+    <section class="border-b border-slate-300 bg-brand-light/70 bg-gradient-to-b from-brand-light via-white to-white">
         <div class="mx-auto max-w-6xl px-6 py-12">
-            <a href="{{ route('posts.index', ['type' => 'events']) }}" class="text-xs font-bold uppercase tracking-wider text-slate-500 hover:text-slate-900">&larr; All events</a>
+            <a href="{{ route('posts.index', ['type' => 'events']) }}" class="text-xs font-bold uppercase tracking-wider text-slate-500 hover:text-brand">&larr; All events</a>
 
             <div class="mt-6 flex flex-wrap items-center gap-3">
                 <span class="inline-block whitespace-nowrap border px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider {{ $pill }}">{{ $state }}</span>
                 <span class="{{ $label }}">Community event</span>
             </div>
 
-            <h1 class="mt-4 max-w-3xl text-4xl font-extrabold tracking-tight">{{ $post->title }}</h1>
+            <h1 class="text-brand-dark mt-4 max-w-3xl text-4xl font-extrabold tracking-tight">{{ $post->title }}</h1>
 
             <dl class="mt-8 grid gap-px border border-slate-300 bg-slate-300 sm:grid-cols-2 lg:grid-cols-4">
                 <div class="bg-white p-5">
@@ -94,7 +94,7 @@
             {{-- Sign-up panel --}}
             <aside class="order-first lg:order-last">
                 <div class="border border-slate-300 bg-white p-6">
-                    <h2 class="text-sm font-bold">Sign up</h2>
+                    <h2 class="text-brand-dark text-sm font-bold">Sign up</h2>
 
                     @if ($errors->any())
                         <ul class="mt-4 space-y-1 border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
@@ -106,7 +106,7 @@
 
                     {{-- The owner's check-in ID: one per owner per event, shared by all of their signed-up pets --}}
                     @if ($signed->isNotEmpty() && ! empty($ticket) && ! in_array($state, ['Cancelled', 'Completed'], true))
-                        <div class="mt-4 border-2 border-slate-900 bg-slate-50 p-4">
+                        <div class="mt-4 border-2 border-brand bg-brand-light/40 p-4">
                             <p class="{{ $label }}">Your ID</p>
                             <p class="mt-1 font-mono text-xl font-extrabold tracking-widest">{{ $ticket }}</p>
                             <p class="mt-2 text-xs leading-relaxed text-slate-500">Show this ID at the event so the clinic can check you in. It covers all of your signed-up pets.</p>
@@ -123,7 +123,7 @@
                                         <span><span class="font-semibold">{{ $pet->pet_name }}</span> <span class="text-slate-500">{{ $pet->species }}</span></span>
 
                                         @if ($canCancel)
-                                            <form method="POST" action="{{ route('posts.cancel', $post) }}" onsubmit="return confirm('Cancel this sign-up? The place will be released.');">
+                                            <form method="POST" action="{{ route('posts.cancel', $post) }}" data-confirm="Cancel this sign-up? The place will be released." data-confirm-ok="Cancel sign-up">
                                                 @csrf
                                                 <input type="hidden" name="pets[]" value="{{ $pet->pet_id }}">
                                                 <button type="submit" class="text-xs font-semibold text-red-700 underline underline-offset-4 hover:text-red-900">Cancel</button>
@@ -163,8 +163,8 @@
 
                             <div class="mt-3 space-y-2">
                                 @foreach ($available as $pet)
-                                    <label class="flex cursor-pointer items-center gap-3 border border-slate-300 px-3 py-2.5 text-sm hover:border-slate-900">
-                                        <input type="checkbox" name="pets[]" value="{{ $pet->pet_id }}" class="size-4 accent-slate-900" @checked(in_array($pet->pet_id, $oldPets, true))>
+                                    <label class="flex cursor-pointer items-center gap-3 border border-slate-300 px-3 py-2.5 text-sm hover:border-brand">
+                                        <input type="checkbox" name="pets[]" value="{{ $pet->pet_id }}" class="size-4 accent-brand" @checked(in_array($pet->pet_id, $oldPets, true))>
                                         <span>
                                             <span class="font-semibold">{{ $pet->pet_name }}</span>
                                             <span class="text-slate-500">{{ $pet->species }}</span>
@@ -200,22 +200,22 @@
         {{-- ============ THE ADVISORY ============ --}}
         <section class="border-b border-slate-300">
             <div class="mx-auto max-w-6xl px-6 py-14">
-                <a href="{{ route('posts.index', ['type' => 'advisories']) }}" class="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-slate-500 hover:text-slate-900">
+                <a href="{{ route('posts.index', ['type' => 'advisories']) }}" class="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-slate-500 hover:text-brand">
                     <svg viewBox="0 0 24 24" class="size-4 fill-none stroke-current stroke-2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>All disease updates
                 </a>
 
                 <article class="mx-auto mt-10 max-w-3xl">
-                    <p class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                    <p class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-accent">
                         <span class="inline-block size-2.5 border border-slate-400"></span>{{ $post->type_label }}
                     </p>
-                    <h1 class="mt-4 text-4xl font-extrabold leading-tight tracking-tight md:text-5xl">{{ $post->title }}</h1>
+                    <h1 class="text-brand-dark mt-4 text-4xl font-extrabold leading-tight tracking-tight md:text-5xl">{{ $post->title }}</h1>
                     <p class="mt-4 text-sm text-slate-500">
                         {{ $post->date_posted->format('F j, Y') }}@if ($post->staff) · {{ $post->staff->full_name }}@endif
                     </p>
 
                     <x-post-blocks :blocks="$post->content ?? []" class="mt-10 border-t border-slate-200 pt-10" />
 
-                    <aside class="mt-14 border-2 border-slate-900 bg-slate-50 p-6">
+                    <aside class="mt-14 border-2 border-brand bg-brand-light/40 p-6">
                         <p class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider">
                             <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
                             Worried about your pet?
@@ -224,8 +224,8 @@
                             If your pet shows any of the signs described above, contact the clinic or book a visit.
                         </p>
                         <div class="mt-5 flex flex-wrap gap-3">
-                            <a href="tel:+639192561124" class="rounded-sm bg-slate-900 px-5 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-slate-800">Call (0919) 256-1124</a>
-                            <a href="{{ route('services') }}" class="rounded-sm border border-slate-900 bg-white px-5 py-3 text-xs font-bold uppercase tracking-wider hover:bg-slate-50">Book a visit</a>
+                            <a href="tel:{{ config('clinic.phone_link') }}" class="rounded-md bg-brand px-5 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-brand-dark">Call {{ config('clinic.phone') }}</a>
+                            <a href="{{ route('services') }}" class="rounded-md border border-brand bg-white px-5 py-3 text-xs font-bold uppercase tracking-wider hover:bg-brand-light/40">Book a visit</a>
                         </div>
                     </aside>
                 </article>
@@ -236,20 +236,20 @@
 
     {{-- ============ MORE ADVISORIES ============ --}}
     @if ($more->isNotEmpty())
-        <section class="bg-slate-50">
+        <section class="bg-brand-light/40">
             <div class="mx-auto max-w-6xl px-6 py-14">
                 <div class="flex flex-wrap items-end justify-between gap-4">
-                    <h2 class="text-2xl font-extrabold tracking-tight">More disease updates</h2>
+                    <h2 class="text-brand-dark text-2xl font-extrabold tracking-tight">More disease updates</h2>
                     <a href="{{ route('posts.index', ['type' => 'advisories']) }}" class="text-xs font-bold uppercase tracking-wider underline underline-offset-4 hover:text-slate-600">View all</a>
                 </div>
 
                 <div class="mt-6 grid gap-6 md:grid-cols-3">
                     @foreach ($more as $m)
-                        <a href="{{ route('posts.show', $m) }}" class="group flex flex-col border border-slate-300 bg-white hover:border-slate-900">
+                        <a href="{{ route('posts.show', $m) }}" class="group flex flex-col border border-slate-300 bg-white hover:border-brand">
                             @if ($m->thumbnail_url)
                                 <img src="{{ $m->thumbnail_url }}" alt="" loading="lazy" class="aspect-[16/10] w-full border-b border-slate-200 object-cover">
                             @else
-                                <div class="flex aspect-[16/10] w-full items-center justify-center border-b border-slate-200 bg-slate-100 text-slate-400" aria-hidden="true">
+                                <div class="flex aspect-[16/10] w-full items-center justify-center border-b border-slate-200 bg-brand-light/70 text-slate-400" aria-hidden="true">
                                     <svg viewBox="0 0 24 24" class="size-10 fill-none stroke-current stroke-[1.5]"><path d="M20 13c0 5-3.5 7.5-7.7 8.9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1Z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
                                 </div>
                             @endif

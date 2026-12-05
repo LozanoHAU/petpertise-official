@@ -4,6 +4,7 @@ use App\Http\Controllers\AboutController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\MapController;
 use App\Http\Controllers\PetController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProfileController;
@@ -23,6 +24,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [PostController::class, 'home'])->name('user.home');
 Route::view('/services', 'user.services')->name('services');
 Route::get('/about', AboutController::class)->name('about');
+Route::get('/map', MapController::class)->name('map');
 
 // Posts: disease advisories AND community events on one page. Public, so signed-out visitors can read them too.
 // /posts?type=advisories|events filters it; /posts/{id} opens one advisory or one event.

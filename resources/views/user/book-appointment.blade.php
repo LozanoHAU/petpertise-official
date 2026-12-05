@@ -10,7 +10,7 @@
 <x-layouts.app :title="'Book: ' . $service['title']">
 
     {{-- ============ SERVICE DETAILS ============ --}}
-    <section class="border-b border-slate-300 bg-white">
+    <section class="border-b border-slate-300 bg-gradient-to-b from-brand-light via-white to-white">
         <div class="mx-auto grid max-w-6xl gap-12 px-6 py-14 lg:grid-cols-2">
             <div>
                 <x-image-placeholder class="aspect-[4/3]" />
@@ -20,13 +20,13 @@
                 <p class="flex items-center gap-2 {{ $label }}">
                     <span class="size-3 border border-slate-500"></span>{{ $service['category'] }}
                 </p>
-                <h1 class="mt-5 text-4xl font-extrabold tracking-tight">{{ $service['title'] }}</h1>
-                <p class="mt-3 inline-block border border-slate-300 bg-slate-100 px-2.5 py-1 text-xs font-semibold">{{ $service['duration'] }}</p>
+                <h1 class="text-brand-dark mt-5 text-4xl font-extrabold tracking-tight">{{ $service['title'] }}</h1>
+                <p class="mt-3 inline-block border border-slate-300 bg-brand-light/70 px-2.5 py-1 text-xs font-semibold">{{ $service['duration'] }}</p>
 
                 <p class="mt-6 text-sm leading-relaxed text-slate-600">{{ $service['description'] }}</p>
 
                 <div class="mt-7 border border-slate-300 p-6">
-                    <h2 class="text-xs font-bold uppercase tracking-wide">What's included</h2>
+                    <h2 class="text-brand-dark text-xs font-bold uppercase tracking-wide">What's included</h2>
                     <ul class="mt-4 space-y-2.5">
                         @foreach ($service['includes'] as $item)
                             <li class="flex items-start gap-3 text-sm text-slate-600">
@@ -42,9 +42,9 @@
     </section>
 
     {{-- ============ BOOKING ============ --}}
-    <section id="booking" class="bg-slate-50">
+    <section id="booking" class="bg-brand-light/40">
         <div class="mx-auto max-w-6xl px-6 py-14">
-            <h2 class="text-3xl font-extrabold tracking-tight">Book an appointment for: {{ $service['title'] }}</h2>
+            <h2 class="text-brand-dark text-3xl font-extrabold tracking-tight">Book an appointment for: {{ $service['title'] }}</h2>
             <p class="mt-2 text-sm text-slate-600">Select an available time slot at our {{ config('clinic.name') }} to schedule.</p>
 
             @if ($errors->any())
@@ -63,7 +63,7 @@
                     <p class="{{ $label }}">One more step first</p>
                     <h3 class="mt-2 text-2xl font-extrabold tracking-tight">Add a pet profile to book</h3>
                     <p class="mx-auto mt-3 max-w-md text-sm leading-relaxed text-slate-500">Each appointment is for one of your saved pets. Add your pet's details first, then come back to pick a date and time.</p>
-                    <a href="{{ route('pets.create') }}" class="mt-8 inline-block rounded-sm bg-slate-900 px-8 py-4 text-xs font-bold uppercase tracking-wider text-white hover:bg-slate-800">Add your pet</a>
+                    <a href="{{ route('pets.create') }}" class="mt-8 inline-block rounded-md bg-brand px-8 py-4 text-xs font-bold uppercase tracking-wider text-white hover:bg-brand-dark">Add your pet</a>
                 </div>
             @else
                 <form id="booking-form" method="POST" action="{{ route('book.store', $slug) }}" novalidate>
@@ -75,8 +75,8 @@
                     <div class="mt-8 grid border border-slate-300 bg-white md:grid-cols-3" role="tablist">
                         @foreach (['Select Date & Time', 'Pet Details', 'Your Information'] as $i => $name)
                             <button type="button" data-step-tab="{{ $i + 1 }}" aria-selected="{{ $i === 0 ? 'true' : 'false' }}"
-                                    class="group flex items-center gap-3 px-5 py-4 text-left text-sm text-slate-500 md:border-r md:border-slate-300 md:last:border-r-0 aria-selected:bg-slate-100 aria-selected:font-semibold aria-selected:text-slate-900">
-                                <span class="flex size-7 items-center justify-center rounded-full border border-slate-400 text-xs font-bold group-aria-selected:border-slate-900 group-aria-selected:bg-slate-900 group-aria-selected:text-white">{{ $i + 1 }}</span>
+                                    class="group flex items-center gap-3 px-5 py-4 text-left text-sm text-slate-500 md:border-r md:border-slate-300 md:last:border-r-0 aria-selected:bg-brand-light/70 aria-selected:font-semibold aria-selected:text-slate-900">
+                                <span class="flex size-7 items-center justify-center rounded-full border border-slate-400 text-xs font-bold group-aria-selected:border-brand group-aria-selected:bg-brand group-aria-selected:text-white">{{ $i + 1 }}</span>
                                 {{ $name }}
                             </button>
                         @endforeach
@@ -89,7 +89,7 @@
 
                             {{-- STEP 1: date & time --}}
                             <div data-step="1" class="space-y-6">
-                                <div class="border-2 border-slate-900 bg-white p-6">
+                                <div class="border-2 border-brand bg-white p-6">
                                     <p class="{{ $label }}">Selected location</p>
                                     <div class="flex items-start justify-between gap-4">
                                         <h3 class="text-xl font-extrabold">{{ config('clinic.name') }}</h3>
@@ -97,7 +97,7 @@
                                     <hr class="my-4 border-slate-200">
                                     <ul class="space-y-3 text-sm">
                                         <li class="flex gap-3"><span aria-hidden="true">📍</span>{{ config('clinic.address') }}</li>
-                                        <li class="flex gap-3"><span aria-hidden="true">🕐</span>{{ config('clinic.hours_label') }}</li>
+                                        <li class="flex gap-3"><span aria-hidden="true">🕐</span>{{ \App\Support\Clinic::hoursSummary() }}</li>
                                         <li class="flex gap-3"><span aria-hidden="true">📞</span><a href="tel:{{ config('clinic.phone_link') }}">{{ $phone }}</a></li>
                                     </ul>
                                 </div>
@@ -110,8 +110,8 @@
                                         </div>
                                         <div class="flex items-center gap-3">
                                             <span id="week-label" class="text-sm font-semibold"></span>
-                                            <button type="button" id="week-prev" class="size-8 border border-slate-300 text-sm hover:border-slate-900 disabled:cursor-not-allowed disabled:text-slate-300 disabled:hover:border-slate-300" aria-label="Previous week">‹</button>
-                                            <button type="button" id="week-next" class="size-8 border border-slate-300 text-sm hover:border-slate-900 disabled:cursor-not-allowed disabled:text-slate-300 disabled:hover:border-slate-300" aria-label="Next week">›</button>
+                                            <button type="button" id="week-prev" class="size-8 border border-slate-300 text-sm hover:border-brand disabled:cursor-not-allowed disabled:text-slate-300 disabled:hover:border-slate-300" aria-label="Previous week">‹</button>
+                                            <button type="button" id="week-next" class="size-8 border border-slate-300 text-sm hover:border-brand disabled:cursor-not-allowed disabled:text-slate-300 disabled:hover:border-slate-300" aria-label="Next week">›</button>
                                         </div>
                                     </div>
 
@@ -128,14 +128,14 @@
 
                                     <div class="mt-5 flex flex-wrap gap-3">
                                         @foreach ($pets as $pet)
-                                            <label class="flex cursor-pointer items-center gap-3 border border-slate-300 bg-white px-3 py-2 pr-6 has-[:checked]:border-slate-900 has-[:checked]:bg-slate-100">
+                                            <label class="flex cursor-pointer items-center gap-3 border border-slate-300 bg-white px-3 py-2 pr-6 has-[:checked]:border-brand has-[:checked]:bg-brand-light/70">
                                                 <input type="radio" name="pet_id" value="{{ $pet->pet_id }}" class="sr-only"
                                                     @checked((string) old('pet_id', $pets->count() === 1 ? $pet->pet_id : '') === (string) $pet->pet_id)>
-                                                <span class="flex size-9 items-center justify-center rounded-sm bg-slate-900 text-sm font-bold text-white">{{ $pet->initial }}</span>
+                                                <span class="flex size-9 items-center justify-center rounded-md bg-brand text-sm font-bold text-white">{{ $pet->initial }}</span>
                                                 <span class="text-sm font-semibold">{{ $pet->pet_name }}</span>
                                             </label>
                                         @endforeach
-                                        <a href="{{ route('pets.create') }}" class="flex items-center border border-dashed border-slate-400 px-5 py-3 text-sm text-slate-600 hover:border-slate-900 hover:text-slate-900">+ Add pet</a>
+                                        <a href="{{ route('pets.create') }}" class="flex items-center border border-dashed border-slate-400 px-5 py-3 text-sm text-slate-600 hover:border-brand hover:text-brand">+ Add pet</a>
                                     </div>
 
                                     <p id="pet-empty" class="mt-5 text-sm text-slate-500">Select a pet to see their details.</p>
@@ -156,7 +156,7 @@
                                     <div class="mt-5 grid gap-3 sm:grid-cols-2">
                                         @foreach ($symptoms as $symptom)
                                             <label class="flex cursor-pointer items-center gap-3 text-sm">
-                                                <input type="checkbox" name="symptoms[]" value="{{ $symptom }}" class="size-4 accent-slate-900"
+                                                <input type="checkbox" name="symptoms[]" value="{{ $symptom }}" class="size-4 accent-brand"
                                                     @checked(in_array($symptom, old('symptoms', [])))>
                                                 {{ $symptom }}
                                             </label>
@@ -165,11 +165,11 @@
 
                                     <label for="symptom_notes" class="{{ $label }} mt-6 block">Anything else we should know?</label>
                                     <textarea id="symptom_notes" name="symptom_notes" rows="3" maxlength="500"
-                                              class="mt-2 w-full border border-slate-300 p-3 text-sm focus:border-slate-900 focus:outline-none"
+                                              class="mt-2 w-full border border-slate-300 p-3 text-sm focus:border-brand focus:outline-none"
                                               placeholder="e.g. started two days ago, only happens after meals">{{ old('symptom_notes') }}</textarea>
                                 </div>
 
-                                <button type="button" data-back class="text-xs font-bold uppercase tracking-wider text-slate-600 hover:text-slate-900">← Back to date &amp; time</button>
+                                <button type="button" data-back class="text-xs font-bold uppercase tracking-wider text-slate-600 hover:text-brand">← Back to date &amp; time</button>
                             </div>
 
                             {{-- STEP 3: review --}}
@@ -210,7 +210,7 @@
                                     Our staff will update your booking for you.
                                 </div>
 
-                                <button type="button" data-back class="text-xs font-bold uppercase tracking-wider text-slate-600 hover:text-slate-900">← Back to pet details</button>
+                                <button type="button" data-back class="text-xs font-bold uppercase tracking-wider text-slate-600 hover:text-brand">← Back to pet details</button>
                             </div>
                         </div>
 
@@ -230,11 +230,11 @@
                                 <hr class="my-5 border-slate-200">
 
                                 <button type="button" id="next-btn" disabled
-                                        class="w-full rounded-sm bg-slate-900 px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:hover:bg-slate-300">
+                                        class="w-full rounded-md bg-brand px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-brand-dark disabled:cursor-not-allowed disabled:bg-slate-300 disabled:hover:bg-slate-300">
                                     Continue to pet details
                                 </button>
 
-                                <p class="mt-4 border border-slate-300 bg-slate-50 p-3 text-xs leading-relaxed text-slate-600">
+                                <p class="mt-4 border border-slate-300 bg-brand-light/40 p-3 text-xs leading-relaxed text-slate-600">
                                     Need urgent medical care? Please do not book online. <strong class="text-slate-900">Call the clinic directly</strong> at
                                     <a href="tel:{{ config('clinic.phone_link') }}" class="font-semibold text-slate-900">{{ $phone }}</a> for immediate emergency triage.
                                 </p>
@@ -351,8 +351,8 @@
                     head.type = 'button';
                     head.disabled = !free;
                     head.className = free
-                        ? 'flex w-full items-center justify-between bg-slate-100 px-5 py-4 text-left text-sm hover:bg-slate-200'
-                        : 'flex w-full cursor-not-allowed items-center justify-between bg-slate-50 px-5 py-4 text-left text-sm text-slate-400';
+                        ? 'flex w-full items-center justify-between bg-brand-light/70 px-5 py-4 text-left text-sm hover:bg-slate-200'
+                        : 'flex w-full cursor-not-allowed items-center justify-between bg-brand-light/40 px-5 py-4 text-left text-sm text-slate-400';
 
                     const title = document.createElement('span');
                     const strong = document.createElement('span');
@@ -397,9 +397,9 @@
 
                                 const picked = state.date === day.date && state.time === slot.time;
                                 b.className = 'border px-3 py-2.5 text-sm font-semibold ' + (
-                                    !slot.available ? 'cursor-not-allowed border-slate-200 bg-slate-100 text-slate-400 line-through'
-                                    : picked ? 'border-slate-900 bg-slate-900 text-white'
-                                    : 'border-slate-300 bg-white hover:border-slate-900'
+                                    !slot.available ? 'cursor-not-allowed border-slate-200 bg-brand-light/70 text-slate-400 line-through'
+                                    : picked ? 'border-brand bg-brand text-white'
+                                    : 'border-slate-300 bg-white hover:border-brand'
                                 );
 
                                 b.addEventListener('click', () => {

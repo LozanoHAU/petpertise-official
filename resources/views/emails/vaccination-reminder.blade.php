@@ -6,7 +6,7 @@
 <html>
 <body style="margin:0;padding:24px;background:#f1f5f9;font-family:Arial,Helvetica,sans-serif;color:#0f172a;">
     <div style="max-width:520px;margin:0 auto;background:#ffffff;border:1px solid #cbd5e1;padding:28px;">
-        <p style="margin:0;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#64748b;">Petpertise &middot; {{ config('clinic.name') }}</p>
+        <p style="margin:0;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#64748b;">{{ config('clinic.name') }}</p>
 
         <h1 style="margin:12px 0 4px;font-size:22px;">{{ $pet->pet_name }}'s vaccination needs attention</h1>
         <p style="margin:0 0 20px;font-size:14px;color:#475569;">
@@ -34,7 +34,7 @@
             or call us at <strong>{{ config('clinic.phone') }}</strong>.
         </div>
 
-        <p style="margin:20px 0 0;font-size:12px;color:#64748b;">{{ config('clinic.address') }}. {{ config('clinic.hours_label') }}.</p>
+        <p style="margin:20px 0 0;font-size:12px;color:#64748b;">{{ config('clinic.address') }}. {{ \App\Support\Clinic::hoursSummary() }}.</p>
     </div>
 </body>
 </html>

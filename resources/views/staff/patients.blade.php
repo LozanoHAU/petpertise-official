@@ -1,17 +1,17 @@
 @php
-    $inputClass = 'mt-1.5 w-full rounded-sm border border-slate-300 bg-white px-3 py-2.5 text-sm placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900 disabled:bg-slate-100 disabled:text-slate-400';
-    $filterBase = 'rounded-sm border border-slate-300 bg-white py-3 text-sm placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900';
+    $inputClass = 'mt-1.5 w-full rounded-md border border-slate-300 bg-white px-3 py-2.5 text-sm placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand disabled:bg-brand-light/70 disabled:text-slate-400';
+    $filterBase = 'rounded-md border border-slate-300 bg-white py-3 text-sm placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand';
     $labelClass = 'block text-[11px] font-bold uppercase tracking-wider text-slate-500';
     $icon = 'size-5 fill-none stroke-current stroke-[1.75]';
-    $btnDark = 'rounded-sm bg-slate-900 px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-slate-800';
-    $btnLine = 'rounded-sm border border-slate-900 px-6 py-3.5 text-xs font-bold uppercase tracking-wider hover:bg-slate-50';
+    $btnDark = 'rounded-md bg-brand px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-brand-dark';
+    $btnLine = 'rounded-md border border-brand px-6 py-3.5 text-xs font-bold uppercase tracking-wider hover:bg-brand-light/40';
     $linkClass = 'text-sm font-semibold underline underline-offset-4 hover:text-slate-600';
     $path = parse_url(route('staff.patients'), PHP_URL_PATH);
 
     $badge = fn (string $s) => match ($s) {
-        'overdue' => 'bg-slate-900 text-white',
-        'due' => 'border border-slate-900 bg-white text-slate-900',
-        'up_to_date' => 'border border-slate-200 bg-slate-100 text-slate-500',
+        'overdue' => 'bg-brand text-white',
+        'due' => 'border border-brand bg-white text-slate-900',
+        'up_to_date' => 'border border-slate-200 bg-brand-light/70 text-slate-500',
         default => 'border border-dashed border-slate-300 text-slate-400',
     };
     $badgeText = ['overdue' => 'Overdue', 'due' => 'Due', 'up_to_date' => 'Up to date', 'none' => 'No record'];
@@ -48,7 +48,7 @@
     $avatar = fn ($p, string $size = 'size-10 text-sm') => new \Illuminate\Support\HtmlString(
         $p->photo_url
             ? '<img src="' . e($p->photo_url) . '" alt="' . e($p->pet_name) . '" class="' . $size . ' shrink-0 rounded-full border border-slate-200 object-cover">'
-            : '<span class="' . $size . ' flex shrink-0 items-center justify-center rounded-full bg-slate-100 font-bold text-slate-600">' . e($p->initial) . '</span>'
+            : '<span class="' . $size . ' flex shrink-0 items-center justify-center rounded-full bg-brand-light/70 font-bold text-slate-600">' . e($p->initial) . '</span>'
     );
 
     // 1 2 3 ... style pager. $region is the id of the card to refresh when a page link is clicked.
@@ -60,8 +60,8 @@
         $cur = $p->currentPage();
         $last = $p->lastPage();
         $pages = collect([1, $last])->merge(range(max(1, $cur - 1), min($last, $cur + 1)))->unique()->sort()->values();
-        $base = 'inline-flex min-w-9 items-center justify-center rounded-sm border px-3 py-2 text-xs font-bold';
-        $link = fn ($url, $text) => '<a data-region="' . $region . '" href="' . e($url) . '" class="' . $base . ' border-slate-300 hover:border-slate-900">' . $text . '</a>';
+        $base = 'inline-flex min-w-9 items-center justify-center rounded-md border px-3 py-2 text-xs font-bold';
+        $link = fn ($url, $text) => '<a data-region="' . $region . '" href="' . e($url) . '" class="' . $base . ' border-slate-300 hover:border-brand">' . $text . '</a>';
 
         $html = $p->onFirstPage()
             ? '<span class="' . $base . ' cursor-not-allowed border-slate-200 text-slate-300">Previous</span>'
@@ -73,7 +73,7 @@
                 $html .= '<span class="px-1 text-slate-400">…</span>';
             }
             $html .= $n === $cur
-                ? '<span aria-current="page" class="' . $base . ' border-slate-900 bg-slate-900 text-white">' . $n . '</span>'
+                ? '<span aria-current="page" class="' . $base . ' border-brand bg-brand text-white">' . $n . '</span>'
                 : $link($p->url($n), $n);
             $before = $n;
         }
@@ -110,15 +110,15 @@
     <section class="mx-auto max-w-6xl px-6 pb-12 pt-14">
         <div class="flex flex-wrap items-end justify-between gap-6">
             <div>
-                <p class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <p class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-accent">
                     <span class="inline-block size-2 border border-slate-500"></span>Patient &amp; medical records
                 </p>
-                <h1 class="mt-5 text-5xl font-extrabold tracking-tight">Patients</h1>
+                <h1 class="text-brand-dark mt-5 text-5xl font-extrabold tracking-tight">Patients</h1>
                 <p class="mt-2 text-slate-500">Search the directory, review patient profiles, and log visits or vaccinations.</p>
             </div>
 
             <button type="button" data-toggle="create-panel" aria-expanded="{{ $openCreate ? 'true' : 'false' }}"
-                class="flex items-center gap-2 rounded-sm bg-slate-900 px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-slate-800">
+                class="flex items-center gap-2 rounded-md bg-brand px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-brand-dark">
                 <svg viewBox="0 0 24 24" class="{{ $icon }} size-4" aria-hidden="true">{!! $icons['plus'] !!}</svg>
                 Create patient record
             </button>
@@ -126,7 +126,7 @@
 
         <div id="pt-flash">
             @if (session('status'))
-                <div class="mt-6 border border-slate-300 bg-slate-50 px-4 py-3 text-sm" role="status">{{ session('status') }}</div>
+                <div class="mt-6 border border-slate-300 bg-brand-light/40 px-4 py-3 text-sm" role="status">{{ session('status') }}</div>
             @endif
             @if (session('warning'))
                 <div class="mt-4 border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="alert">{{ session('warning') }}</div>
@@ -198,13 +198,13 @@
                 {{-- ============ Left rail: Directory / Log / Overdue flags ============ --}}
                 <nav class="space-y-3 self-start" aria-label="Patient pages">
                     <a href="{{ route('staff.patients') }}"
-                        @class([$railBase, 'border-slate-500 bg-slate-100 text-slate-900' => $view === 'directory', 'border-slate-300 text-slate-500 hover:border-slate-500 hover:text-slate-900' => $view !== 'directory'])
+                        @class([$railBase, 'border-slate-500 bg-brand-light/70 text-slate-900' => $view === 'directory', 'border-slate-300 text-slate-500 hover:border-slate-500 hover:text-brand' => $view !== 'directory'])
                         @if ($view === 'directory') aria-current="page" @endif>Directory</a>
                     <a href="{{ $logUrl($tab) }}"
-                        @class([$railBase, 'border-slate-500 bg-slate-100 text-slate-900' => $view === 'log', 'border-slate-300 text-slate-500 hover:border-slate-500 hover:text-slate-900' => $view !== 'log'])
+                        @class([$railBase, 'border-slate-500 bg-brand-light/70 text-slate-900' => $view === 'log', 'border-slate-300 text-slate-500 hover:border-slate-500 hover:text-brand' => $view !== 'log'])
                         @if ($view === 'log') aria-current="page" @endif>Log a visit / vaccination</a>
                     <a href="{{ route('staff.patients', ['view' => 'flags']) }}"
-                        @class([$railBase, 'border-slate-500 bg-slate-100 text-slate-900' => $view === 'flags', 'border-slate-300 text-slate-500 hover:border-slate-500 hover:text-slate-900' => $view !== 'flags'])
+                        @class([$railBase, 'border-slate-500 bg-brand-light/70 text-slate-900' => $view === 'flags', 'border-slate-300 text-slate-500 hover:border-slate-500 hover:text-brand' => $view !== 'flags'])
                         @if ($view === 'flags') aria-current="page" @endif>Overdue flags</a>
                 </nav>
 
@@ -243,7 +243,7 @@
                             @else
                                 <div class="overflow-x-auto">
                                     <table class="w-full min-w-[46rem] text-left text-sm">
-                                        <thead class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                        <thead class="bg-brand-light/40 text-[11px] font-bold uppercase tracking-wider text-slate-500">
                                             <tr>
                                                 <th class="px-5 py-4">Pet</th>
                                                 <th class="px-3 py-4">Species / breed</th>
@@ -255,7 +255,7 @@
                                         </thead>
                                         <tbody class="divide-y divide-slate-200 border-t border-slate-200">
                                             @foreach ($patients as $p)
-                                                <tr class="hover:bg-slate-50">
+                                                <tr class="hover:bg-brand-light/40">
                                                     <td class="px-5 py-4">
                                                         <div class="flex items-center gap-3">
                                                             {{ $avatar($p, 'size-11 text-sm') }}
@@ -275,10 +275,10 @@
                                                     </td>
                                                     <td class="px-3 py-4 whitespace-nowrap">{{ $p->age }}</td>
                                                     <td class="px-3 py-4">
-                                                        <span class="inline-block whitespace-nowrap rounded-sm px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider {{ $badge($p->vaccination_status) }}">{{ $badgeText[$p->vaccination_status] }}</span>
+                                                        <span class="inline-block whitespace-nowrap rounded-md px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider {{ $badge($p->vaccination_status) }}">{{ $badgeText[$p->vaccination_status] }}</span>
                                                     </td>
                                                     <td class="px-5 py-4 text-right">
-                                                        <a href="{{ route('staff.patients', ['patient' => $p->pet_id]) }}" class="inline-block rounded-sm border border-slate-900 px-4 py-2 text-xs font-bold uppercase tracking-wider hover:bg-slate-100">View</a>
+                                                        <a href="{{ route('staff.patients', ['patient' => $p->pet_id]) }}" class="inline-block rounded-md border border-brand px-4 py-2 text-xs font-bold uppercase tracking-wider hover:bg-brand-light/70">View</a>
                                                     </td>
                                                 </tr>
                                             @endforeach
@@ -287,7 +287,7 @@
                                 </div>
                             @endif
 
-                            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-slate-50 px-5 py-4 text-sm text-slate-500">
+                            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-brand-light/40 px-5 py-4 text-sm text-slate-500">
                                 <p>
                                     @if ($patients->total())
                                         Showing {{ $patients->firstItem() }}–{{ $patients->lastItem() }} of {{ $patients->total() }} {{ \Illuminate\Support\Str::plural('patient', $patients->total()) }}
@@ -316,14 +316,14 @@
                             $currentIds = $patient->currentVaccinations()->pluck('vaccination_id')->all();
                         @endphp
 
-                        <a href="{{ route('staff.patients') }}" class="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-slate-500 hover:text-slate-900">
+                        <a href="{{ route('staff.patients') }}" class="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-slate-500 hover:text-brand">
                             <svg viewBox="0 0 24 24" class="{{ $icon }} size-4" aria-hidden="true">{!! $icons['chevron-left'] !!}</svg>Back to directory
                         </a>
 
-                        <p class="mt-5 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                        <p class="mt-5 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-accent">
                             <span class="inline-block size-2 border border-slate-500"></span>Patient {{ $patient->code }}
                         </p>
-                        <h2 class="mt-3 text-4xl font-extrabold tracking-tight">{{ $patient->pet_name }}</h2>
+                        <h2 class="text-brand-dark mt-3 text-4xl font-extrabold tracking-tight">{{ $patient->pet_name }}</h2>
                         <p class="mt-2 text-slate-500">Full biological details and owner information on file for this patient.</p>
 
                         <div class="mt-8 grid items-start gap-6 xl:grid-cols-2">
@@ -467,7 +467,7 @@
                                             </div>
                                         </div>
 
-                                        <div id="visit-edit-{{ $c->consultation_id }}" @class(['mt-4 border border-slate-200 bg-slate-50 p-5', 'hidden' => ! $vEditing])>
+                                        <div id="visit-edit-{{ $c->consultation_id }}" @class(['mt-4 border border-slate-200 bg-brand-light/40 p-5', 'hidden' => ! $vEditing])>
                                             {{ $errorList($vBag) }}
                                             <form method="POST" action="{{ route('staff.patients.visits.update', $c) }}" class="space-y-4">
                                                 @csrf
@@ -521,7 +521,7 @@
 
                                 <div class="mt-6 overflow-x-auto border border-slate-200">
                                     <table class="w-full min-w-[44rem] text-left text-sm">
-                                        <thead class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                        <thead class="bg-brand-light/40 text-[11px] font-bold uppercase tracking-wider text-slate-500">
                                             <tr>
                                                 <th class="px-5 py-4">Vaccine / brand</th>
                                                 <th class="px-3 py-4">Date administered</th>
@@ -549,9 +549,9 @@
                                                     <td class="px-3 py-4 whitespace-nowrap">{{ $v->next_due_date?->format('M j, Y') ?? '—' }}</td>
                                                     <td class="px-3 py-4">
                                                         @if ($isCurrent)
-                                                            <span class="inline-block whitespace-nowrap rounded-sm px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider {{ $badge($v->due_status) }}">{{ $v->status_label }}</span>
+                                                            <span class="inline-block whitespace-nowrap rounded-md px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider {{ $badge($v->due_status) }}">{{ $v->status_label }}</span>
                                                         @else
-                                                            <span class="inline-block whitespace-nowrap rounded-sm border border-dashed border-slate-300 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400" title="A newer dose of this vaccine is on file">Earlier dose</span>
+                                                            <span class="inline-block whitespace-nowrap rounded-md border border-dashed border-slate-300 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400" title="A newer dose of this vaccine is on file">Earlier dose</span>
                                                         @endif
                                                     </td>
                                                     <td class="whitespace-nowrap px-5 py-4 text-right text-slate-900">
@@ -563,7 +563,7 @@
                                                         </form>
                                                     </td>
                                                 </tr>
-                                                <tr id="vax-edit-{{ $xId }}" @class(['bg-slate-50 text-slate-900', 'hidden' => ! $xEditing])>
+                                                <tr id="vax-edit-{{ $xId }}" @class(['bg-brand-light/40 text-slate-900', 'hidden' => ! $xEditing])>
                                                     <td colspan="5" class="px-5 py-5">
                                                         {{ $errorList($xBag) }}
                                                         <form method="POST" action="{{ route('staff.patients.vaccinations.update', $v) }}" class="grid gap-4 sm:grid-cols-2">
@@ -614,21 +614,21 @@
                             $cardLabel = 'flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-500';
                         @endphp
 
-                        <p class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                        <p class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-accent">
                             <span class="inline-block size-2 border border-slate-500"></span>Automated overdue flagging
                         </p>
-                        <h2 class="mt-3 text-4xl font-extrabold tracking-tight">Vaccination follow-up</h2>
+                        <h2 class="text-brand-dark mt-3 text-4xl font-extrabold tracking-tight">Vaccination follow-up</h2>
                         <p class="mt-2 max-w-xl text-slate-500">Pets are flagged automatically as their next due date approaches or passes. Statuses recalculate whenever a new vaccination is logged.</p>
 
                         <div class="mt-8 grid gap-4 sm:grid-cols-3">
                             <a href="{{ $flagUrl('overdue') }}" @if ($flagFilter === 'overdue') aria-current="true" @endif
-                                @class([$cardBase, 'border-2 border-slate-900' => $emphasis === 'overdue', 'border border-slate-200 hover:border-slate-400' => $emphasis !== 'overdue'])>
+                                @class([$cardBase, 'border-2 border-brand' => $emphasis === 'overdue', 'border border-slate-200 hover:border-slate-400' => $emphasis !== 'overdue'])>
                                 <p class="{{ $cardLabel }}"><svg viewBox="0 0 24 24" class="{{ $icon }} size-4" aria-hidden="true">{!! $icons['shield'] !!}</svg>Overdue</p>
                                 <p class="mt-5 text-5xl font-extrabold tracking-tight">{{ $counts['overdue'] }}</p>
                                 <p class="mt-3 text-sm text-slate-500">Past their next due date</p>
                             </a>
                             <a href="{{ $flagUrl('due') }}" @if ($flagFilter === 'due') aria-current="true" @endif
-                                @class([$cardBase, 'border-2 border-slate-900' => $emphasis === 'due', 'border border-slate-200 hover:border-slate-400' => $emphasis !== 'due'])>
+                                @class([$cardBase, 'border-2 border-brand' => $emphasis === 'due', 'border border-slate-200 hover:border-slate-400' => $emphasis !== 'due'])>
                                 <p class="{{ $cardLabel }}">Due within {{ \App\Models\Vaccination::DUE_WINDOW_DAYS }} days</p>
                                 <p class="mt-5 text-5xl font-extrabold tracking-tight">{{ $counts['due'] }}</p>
                                 <p class="mt-3 text-sm text-slate-500">Approaching next due date</p>
@@ -654,7 +654,7 @@
                             @else
                                 <div class="overflow-x-auto">
                                     <table class="w-full min-w-[46rem] text-left text-sm">
-                                        <thead class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                        <thead class="bg-brand-light/40 text-[11px] font-bold uppercase tracking-wider text-slate-500">
                                             <tr>
                                                 <th class="px-5 py-4">Pet</th>
                                                 <th class="px-3 py-4">Owner</th>
@@ -675,7 +675,7 @@
                                                     $more = $flaggedVx->count() - 1;
                                                 @endphp
                                                 @continue(! $main)
-                                                <tr class="hover:bg-slate-50">
+                                                <tr class="hover:bg-brand-light/40">
                                                     <td class="px-5 py-4">
                                                         <div class="flex items-center gap-3">
                                                             {{ $avatar($fp, 'size-11 text-sm') }}
@@ -697,7 +697,7 @@
                                                         <p class="text-xs text-slate-500">{{ $main->status_label }}</p>
                                                     </td>
                                                     <td class="px-3 py-4">
-                                                        <span class="inline-block whitespace-nowrap rounded-sm px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider {{ $badge($main->due_status) }}">{{ $badgeText[$main->due_status] }}</span>
+                                                        <span class="inline-block whitespace-nowrap rounded-md px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider {{ $badge($main->due_status) }}">{{ $badgeText[$main->due_status] }}</span>
                                                     </td>
                                                     <td class="px-5 py-4 text-right">
                                                         @php $lastNotified = $flaggedVx->pluck('owner_notified_at')->filter()->max(); @endphp
@@ -705,7 +705,7 @@
                                                             @csrf
                                                             <button type="submit"
                                                                 @if ($lastNotified) data-confirm="{{ $fp->owner->full_name }} was already reminded {{ $lastNotified->diffForHumans() }}. Send another reminder?" @endif
-                                                                class="rounded-sm border border-slate-900 px-4 py-2 text-xs font-bold uppercase tracking-wider hover:bg-slate-100">{{ $lastNotified ? 'Notify again' : 'Notify owner' }}</button>
+                                                                class="rounded-md border border-brand px-4 py-2 text-xs font-bold uppercase tracking-wider hover:bg-brand-light/70">{{ $lastNotified ? 'Notify again' : 'Notify owner' }}</button>
                                                         </form>
                                                         @if ($lastNotified)
                                                             <p class="mt-1 text-xs text-slate-500">Notified {{ $lastNotified->diffForHumans() }}</p>
@@ -718,7 +718,7 @@
                                 </div>
                             @endif
 
-                            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-slate-50 px-5 py-4 text-sm text-slate-500">
+                            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-brand-light/40 px-5 py-4 text-sm text-slate-500">
                                 <p>
                                     @if ($flagPets->total())
                                         Showing {{ $flagPets->firstItem() }}–{{ $flagPets->lastItem() }} of {{ $flagPets->total() }} flagged {{ \Illuminate\Support\Str::plural('patient', $flagPets->total()) }}
@@ -743,17 +743,17 @@
                     @else
                         {{-- ============ LOG A VISIT / VACCINATION ============ --}}
                         <div id="log-root" data-pets="{{ json_encode($logPets) }}" data-intervals="{{ json_encode($vaccineSuggestions) }}">
-                            <p class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                            <p class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-accent">
                                 <span class="inline-block size-2 border border-slate-500"></span>Medical record logger
                             </p>
-                            <h2 class="mt-3 text-4xl font-extrabold tracking-tight">Log a visit or vaccination</h2>
+                            <h2 class="text-brand-dark mt-3 text-4xl font-extrabold tracking-tight">Log a visit or vaccination</h2>
                             <p class="mt-2 max-w-xl text-slate-500">Enter the details of a completed consultation or a newly administered vaccine. Use the switch below to jump between the two forms.</p>
 
                             <div class="mt-8 inline-flex border border-slate-300 p-1" role="tablist">
                                 <a href="{{ $logUrl('visit') }}" data-keep-patient role="tab" aria-selected="{{ $tab === 'visit' ? 'true' : 'false' }}"
-                                    @class(['px-6 py-2.5 text-sm font-semibold', 'bg-white text-slate-900 shadow-[inset_0_0_0_2px_#0f172a]' => $tab === 'visit', 'bg-slate-100 text-slate-500 hover:text-slate-900' => $tab !== 'visit'])>Log a visit</a>
+                                    @class(['px-6 py-2.5 text-sm font-semibold', 'bg-white text-slate-900 shadow-[inset_0_0_0_2px_#0f172a]' => $tab === 'visit', 'bg-brand-light/70 text-slate-500 hover:text-brand' => $tab !== 'visit'])>Log a visit</a>
                                 <a href="{{ $logUrl('vaccine') }}" data-keep-patient role="tab" aria-selected="{{ $tab === 'vaccine' ? 'true' : 'false' }}"
-                                    @class(['px-6 py-2.5 text-sm font-semibold', 'bg-white text-slate-900 shadow-[inset_0_0_0_2px_#0f172a]' => $tab === 'vaccine', 'bg-slate-100 text-slate-500 hover:text-slate-900' => $tab !== 'vaccine'])>Log a vaccination</a>
+                                    @class(['px-6 py-2.5 text-sm font-semibold', 'bg-white text-slate-900 shadow-[inset_0_0_0_2px_#0f172a]' => $tab === 'vaccine', 'bg-brand-light/70 text-slate-500 hover:text-brand' => $tab !== 'vaccine'])>Log a vaccination</a>
                             </div>
 
                             @if (count($logPets) === 0)
@@ -827,7 +827,7 @@
                                     </div>
 
                                     <div class="space-y-6">
-                                        <div class="border border-slate-200 bg-slate-50 p-6">
+                                        <div class="border border-slate-200 bg-brand-light/40 p-6">
                                             <p class="{{ $labelClass }}">Selected patient</p>
                                             <p id="side-empty" class="mt-4 text-sm text-slate-500">Choose a patient to see their details here.</p>
                                             <dl id="side-body" class="mt-4 hidden space-y-3 text-sm">
@@ -839,7 +839,7 @@
                                                 @endforeach
                                             </dl>
                                         </div>
-                                        <div class="border border-slate-200 bg-slate-50 p-6">
+                                        <div class="border border-slate-200 bg-brand-light/40 p-6">
                                             <p class="{{ $labelClass }}">Reminder</p>
                                             <p class="mt-4 text-sm leading-relaxed text-slate-600">This record becomes part of the patient's permanent medical history and is visible to any staff member who pulls up this profile.</p>
                                         </div>
@@ -1032,12 +1032,7 @@
                 var form = e.target;
                 if (!(form instanceof HTMLFormElement) || !form.closest('#pt-main')) return;
 
-                var message = e.submitter && e.submitter.dataset.confirm;
-                if (message && !window.confirm(message)) {
-                    e.preventDefault();
-                    return;
-                }
-
+                // data-confirm questions are asked first by the site-wide dialog (resources/js/app.js)
                 e.preventDefault();
 
                 if (form.id === 'pt-filters') {

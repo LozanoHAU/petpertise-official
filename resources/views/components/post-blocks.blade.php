@@ -23,7 +23,7 @@
                         @endforeach
                     @elseif (($section['type'] ?? '') === 'image' && ! empty($section['path']))
                         <img src="{{ \App\Models\Post::imageUrl($section['path']) }}" alt="" loading="lazy"
-                            class="w-full rounded-sm border border-slate-200 object-cover">
+                            class="w-full rounded-md border border-slate-200 object-cover">
                     @endif
                 </div>
             @endforeach

@@ -36,15 +36,15 @@ class AppointmentNotifier
 
         return match ($type) {
             'rescheduled' => sprintf(
-                'Petpertise: your %s for %s was moved to %s%s. Questions? Call %s.',
+                config('clinic.short_name') . ': your %s for %s was moved to %s%s. Questions? Call %s.',
                 $appointment->purpose, $pet, $when, $previous ? " (was {$previous})" : '', $phone,
             ),
             'cancelled' => sprintf(
-                'Petpertise: your %s for %s on %s was cancelled by the clinic. To rebook, book online or call %s.',
+                config('clinic.short_name') . ': your %s for %s on %s was cancelled by the clinic. To rebook, book online or call %s.',
                 $appointment->purpose, $pet, $when, $phone,
             ),
             default => sprintf(
-                'Petpertise: %s for %s is booked on %s. Changes: call %s at least %d hours before.',
+                config('clinic.short_name') . ': %s for %s is booked on %s. Changes: call %s at least %d hours before.',
                 $appointment->purpose, $pet, $when, $phone, config('clinic.cancellation_hours'),
             ),
         };

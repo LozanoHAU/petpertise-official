@@ -38,7 +38,7 @@ class VaccinationNotifier
             $when = $v->next_due_date->format('M j, Y');
 
             return sprintf(
-                "Petpertise: %s's %s vaccine %s %s. Book online or call %s.",
+                config('clinic.short_name') . ": %s's %s vaccine %s %s. Book online or call %s.",
                 $pet->pet_name,
                 $v->vaccine_name,
                 $v->due_status === 'overdue' ? 'was due on' : 'is due on',
@@ -51,7 +51,7 @@ class VaccinationNotifier
         $extra = $vaccinations->count() > 3 ? ' and more' : '';
 
         return sprintf(
-            'Petpertise: %s has %d vaccines due or overdue (%s%s). Book online or call %s.',
+            config('clinic.short_name') . ': %s has %d vaccines due or overdue (%s%s). Book online or call %s.',
             $pet->pet_name,
             $vaccinations->count(),
             $names,

@@ -6,14 +6,14 @@
         'Open' => 'border-green-600 bg-green-50 text-green-800',
         'Full' => 'border-yellow-500 bg-yellow-50 text-yellow-800',
         'Cancelled' => 'border-red-600 bg-red-50 text-red-800',
-        default => 'border-slate-400 bg-slate-100 text-slate-600',
+        default => 'border-slate-400 bg-brand-light/70 text-slate-600',
     };
 @endphp
 
 <a href="{{ route('posts.show', $event) }}"
-   @class(['flex flex-wrap items-center gap-5 border border-slate-300 bg-white p-5 transition-colors hover:border-slate-900', 'opacity-80' => $past])>
+   @class(['flex flex-wrap items-center gap-5 border border-slate-300 bg-white p-5 transition-colors hover:border-brand', 'opacity-80' => $past])>
     <div class="w-16 shrink-0 border border-slate-300 text-center">
-        <div class="bg-slate-900 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">{{ $event->event_date->format('M') }}</div>
+        <div class="bg-brand py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">{{ $event->event_date->format('M') }}</div>
         <div class="py-1 text-2xl font-extrabold">{{ $event->event_date->format('j') }}</div>
     </div>
 

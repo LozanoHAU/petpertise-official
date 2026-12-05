@@ -1,16 +1,99 @@
 <?php
 
 /*
- * Clinic settings used by the booking page, emails and reminders.
- * Change hours, phone number and services here. No code changes needed.
- * Set APP_TIMEZONE=Asia/Manila in .env so "past slot" and reminder logic use Manila time.
+ * EVERYTHING THAT BELONGS TO ONE CLINIC LIVES IN THIS FILE.
+ *
+ * To set the system up for a different clinic:
+ *   1. Edit the values below (name, logo text, address, map pin, phone, socials, colours, page text, services).
+ *   2. Replace the pictures in public/images/clinic/ (same file names, or change the paths below).
+ *   3. Run `php artisan config:clear`.
+ * No other code changes are needed. "Petpertise" is the product name and only shows as "Powered by Petpertise".
+ *
+ * Opening hours shown on the site come from the database (Staff > Profile > Slot settings), so they
+ * always match the booking calendar. The 'open_days' / 'opens' / 'closes' values further down are only
+ * the starting default before staff save their own hours.
+ * Set APP_TIMEZONE in .env (e.g. Asia/Manila) so "past slot" and reminder logic use the clinic's local time.
  */
 return [
-    'name' => 'Mabalacat Pet Clinic',
+    // ---------------------------------------------------------------- Identity
+    'name' => 'Mabalacat Pet Clinic',          // full name: page titles, emails, headings
+    'short_name' => 'Mabalacat Pet Clinic',    // starts every SMS ("<short_name>: your booking..."), keep it short
+    'city' => 'Mabalacat',                     // used in phrases like "right in the heart of Mabalacat"
+    'lead_vet' => 'Dr. Vet',                   // head veterinarian, shown on the home page
+
+    // Logo shown in the top bar: an image (the mark) plus two lines of text beside it.
+    'logo' => 'images/clinic/logo-mark.png',
+    'logo_title' => 'Mabalacat',
+    'logo_subtitle' => 'Pet Clinic',
+
+    // Brand colours (any CSS colour). primary = blue sections and links, accent = red buttons and highlights.
+    'colors' => [
+        'primary' => '#2581cb',
+        'accent' => '#ff2525',
+    ],
+
+    // ---------------------------------------------------------------- Location
     'address' => 'PELCO Mabalacat, beside Puregold Mabalacat, MacArthur Highway, Mabalacat, Pampanga',
+    'address_short' => 'MacArthur Hwy, Mabalacat City, Pampanga',
+    // Where the map pin and "Get Directions" point.
+    // 'query' = the clinic's name exactly as it is listed on Google Maps, plus the town. Google then pins its own
+    //           listing for the clinic, so directions end at the right door. Set it to null to use lat/lng instead.
+    // 'lat' / 'lng' = fallback pin (decimal degrees; right-click the clinic in Google Maps to copy them).
+    'map' => [
+        'query' => 'Mabalacat Pet Clinic, Mabalacat, Pampanga',
+        'lat' => 15.2189594,   // Google's listing for Mabalacat Pet Clinic (MacArthur Hwy, Cherry Street side)
+        'lng' => 120.5758626,
+        'zoom' => 18,
+    ],
+
+    // ---------------------------------------------------------------- Contact
     'phone' => '(0919) 256-1124',
     'phone_link' => '+639192561124',
-    'hours_label' => 'Monday to Saturday: 8:00 AM – 5:00 PM',
+    'facebook' => 'https://www.facebook.com/petclinic07',
+    'facebook_label' => 'facebook.com/petclinic07',
+    'messenger' => 'https://m.me/petclinic07',  // "Send us a Message" button. null hides it.
+    // Footer "Social Connections". Only the ones listed here are shown, e.g. 'Instagram' => 'https://instagram.com/...'.
+    'socials' => [
+        'Facebook' => 'https://www.facebook.com/petclinic07',
+    ],
+
+    // ---------------------------------------------------------------- Home page text and pictures
+    'home' => [
+        'tagline' => 'Loving care your pets deserve, right in the heart of Mabalacat!',
+        'hero_title' => 'Here At Mabalacat Pet Veterinary Clinic',
+        'hero_image' => 'images/clinic/hero-pets.png',
+
+        'highlights' => [
+            ['title' => 'Led by Dr. Vet,', 'text' => 'delivering compassionate, personalized treatment tailored to your pet\'s exact needs.', 'image' => 'images/clinic/highlight-1.jpg'],
+            ['title' => 'Everything under one roof', 'text' => '— from consultations and vaccinations to grooming and surgical care.', 'image' => 'images/clinic/highlight-2.jpg'],
+            ['title' => 'Convenient access', 'text' => 'to care whenever your pet needs immediate attention or routine check-ups.', 'image' => 'images/clinic/highlight-3.jpg'],
+        ],
+
+        'story_title' => 'You Can Count On US',
+        'story' => [
+            'At Mabalacat Pet Clinic, your pet\'s health and happiness are our top priorities. Led by our attentive team, we offer gentle, professional care in a warm and friendly environment. Whether it\'s a routine physical exam, protective immunization, or an urgent medical concern, we are here to support your pet every step of the way.',
+            'Mabalacat Pet Clinic incorporates top-tier veterinary technologies with a seasoned professional to handle everything from routine check-ups to surgical needs.',
+        ],
+        'storefront_image' => 'images/clinic/storefront.jpg',
+        'storefront_title' => 'Visit Our Clinic',
+        'storefront_text' => 'Stop by today to meet our caring team and ensure your furry companion receives the best possible care.',
+
+        'offers' => [
+            ['title' => 'Comprehensive Health Consultations', 'text' => 'Thorough physical assessments to catch ailments early—treating skin issues, viral infections, ear mites, parvovirus, and injuries'],
+            ['title' => 'Vital Vaccinations & Deworming', 'text' => 'Protect your furry companions against severe diseases with safe, routine immunization and parasite control.'],
+            ['title' => 'Pampering Pet Grooming', 'text' => 'Keep your pet fresh and healthy with expert baths, hair trims, and nail clipping'],
+            ['title' => 'Professional Veterinary Surgery', 'text' => 'Dependable surgical procedures performed with precision, care, and a gentle touch'],
+        ],
+        'beyond' => [
+            'title' => 'Need Laboratory Tests or Specialty Medications? We\'ve Got You Covered!',
+            'text' => 'Your pet\'s health journey doesn\'t stop here! Whenever your pet needs advanced diagnostic imaging, full lab panels, or hard-to-find maintenance medicine, we guide you every step of the way.',
+            'points' => ['Seamless Diagnostic Network', 'Hassle-Free Prescriptions', 'Continuity of Care'],
+            'note' => '* Our priority is getting your pet the exact care they need as efficiently as possible',
+        ],
+    ],
+
+    // Footer text under "At <clinic name>,"
+    'footer_blurb' => 'From routine wellness checkups, vaccinations, and professional grooming to advanced laboratory diagnostics and veterinary surgical procedures, our experienced team is committed to keeping your furry family members healthy and happy!',
 
     // ISO weekdays: 1 = Monday ... 7 = Sunday
     'open_days' => [1, 2, 3, 4, 5, 6],

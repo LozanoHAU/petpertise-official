@@ -61,8 +61,8 @@
         $cur = $p->currentPage();
         $last = $p->lastPage();
         $pages = collect([1, $last])->merge(range(max(1, $cur - 1), min($last, $cur + 1)))->unique()->sort()->values();
-        $base = 'inline-flex min-w-9 items-center justify-center rounded-sm border px-3 py-2 text-xs font-bold';
-        $link = fn ($url, $text) => '<a href="' . e($url) . '" class="' . $base . ' border-slate-300 bg-white hover:border-slate-900">' . $text . '</a>';
+        $base = 'inline-flex min-w-9 items-center justify-center rounded-md border px-3 py-2 text-xs font-bold';
+        $link = fn ($url, $text) => '<a href="' . e($url) . '" class="' . $base . ' border-slate-300 bg-white hover:border-brand">' . $text . '</a>';
 
         $html = $p->onFirstPage()
             ? '<span class="' . $base . ' cursor-not-allowed border-slate-200 text-slate-300">Previous</span>'
@@ -74,7 +74,7 @@
                 $html .= '<span class="px-1 text-slate-400">…</span>';
             }
             $html .= $n === $cur
-                ? '<span aria-current="page" class="' . $base . ' border-slate-900 bg-slate-900 text-white">' . $n . '</span>'
+                ? '<span aria-current="page" class="' . $base . ' border-brand bg-brand text-white">' . $n . '</span>'
                 : $link($p->url($n), $n);
             $before = $n;
         }
@@ -121,12 +121,12 @@
 
     // Colours follow the legend under the vaccine table: green up to date, yellow due soon, red overdue.
     $pill = fn (string $status) => match (true) {
-        $status === 'Confirmed' => 'bg-slate-900 text-white border-slate-900',
+        $status === 'Confirmed' => 'bg-brand text-white border-brand',
         $status === 'Up to date' => 'bg-green-50 text-green-800 border-green-600',
         str_starts_with($status, 'Due') => 'bg-yellow-50 text-yellow-800 border-yellow-500',
         str_starts_with($status, 'Overdue') => 'bg-red-50 text-red-800 border-red-600',
         $status === 'Earlier dose' => 'bg-white text-slate-400 border-slate-300',
-        default => 'bg-white text-slate-900 border-slate-900',
+        default => 'bg-white text-slate-900 border-brand',
     };
 
     $label = 'text-[10px] font-bold uppercase tracking-wider text-slate-500';
@@ -135,7 +135,7 @@
 <x-layouts.app title="My Pets">
 
     {{-- ============ PET SWITCHER ============ --}}
-    <section class="border-b border-slate-300 bg-slate-100">
+    <section class="border-b border-slate-300 bg-brand-light/70 bg-gradient-to-b from-brand-light via-white to-white">
         <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-4 px-6 py-4">
             <span class="{{ $label }} mr-2">Your pets</span>
 
@@ -143,15 +143,15 @@
                 <a href="{{ route('pets.index', ['pet' => $pet->pet_id]) }}"
                    @class([
                        'flex items-center gap-3 bg-white px-3 py-2 pr-6',
-                       'border-2 border-slate-900' => $selected && $selected->pet_id === $pet->pet_id,
-                       'border border-slate-300 hover:border-slate-900' => ! $selected || $selected->pet_id !== $pet->pet_id,
+                       'border-2 border-brand' => $selected && $selected->pet_id === $pet->pet_id,
+                       'border border-slate-300 hover:border-brand' => ! $selected || $selected->pet_id !== $pet->pet_id,
                    ])>
-                    <span class="flex size-9 items-center justify-center rounded-sm bg-slate-900 text-sm font-bold text-white">{{ $pet->initial }}</span>
+                    <span class="flex size-9 items-center justify-center rounded-md bg-brand text-sm font-bold text-white">{{ $pet->initial }}</span>
                     <span class="text-sm font-semibold">{{ $pet->pet_name }}</span>
                 </a>
             @endforeach
 
-            <a href="{{ route('pets.create') }}" class="flex items-center gap-2 border border-dashed border-slate-400 px-6 py-3 text-sm text-slate-600 hover:border-slate-900 hover:text-slate-900">
+            <a href="{{ route('pets.create') }}" class="flex items-center gap-2 border border-dashed border-slate-400 px-6 py-3 text-sm text-slate-600 hover:border-brand hover:text-brand">
                 + Add pet
             </a>
         </div>
@@ -162,9 +162,9 @@
         <section class="border-b border-slate-300">
             <div class="mx-auto max-w-2xl px-6 py-24 text-center">
                 <p class="{{ $label }}">No pets yet</p>
-                <h1 class="mt-2 text-3xl font-extrabold tracking-tight">Welcome, {{ auth()->user()->full_name }}!</h1>
+                <h1 class="text-brand-dark mt-2 text-3xl font-extrabold tracking-tight">Welcome, {{ auth()->user()->full_name }}!</h1>
                 <p class="mt-4 text-sm leading-relaxed text-slate-500">You haven't registered a pet yet. Add your first one to see their appointments, consultations and vaccine records here.</p>
-                <a href="{{ route('pets.create') }}" class="mt-8 inline-block rounded-sm bg-slate-900 px-8 py-4 text-xs font-bold uppercase tracking-wider text-white hover:bg-slate-800">Add your first pet</a>
+                <a href="{{ route('pets.create') }}" class="mt-8 inline-block rounded-md bg-brand px-8 py-4 text-xs font-bold uppercase tracking-wider text-white hover:bg-brand-dark">Add your first pet</a>
             </div>
         </section>
     @else
@@ -182,7 +182,7 @@
                     {{-- Picking a file submits the form right away --}}
                     <form method="POST" action="{{ route('pets.photo', $selected->pet_id) }}" enctype="multipart/form-data">
                         @csrf
-                        <label class="mt-3 block w-full cursor-pointer border border-slate-300 bg-white py-1.5 text-center text-[11px] font-semibold hover:bg-slate-50">
+                        <label class="mt-3 block w-full cursor-pointer border border-slate-300 bg-white py-1.5 text-center text-[11px] font-semibold hover:bg-brand-light/40">
                             {{ $selected->photo_url ? 'Change photo' : '+ Add photo' }}
                             <input type="file" name="photo" accept="image/png,image/jpeg,image/webp" class="hidden" onchange="this.form.submit()">
                         </label>
@@ -193,9 +193,9 @@
                 </div>
 
                 <div>
-                    <h1 class="text-5xl font-extrabold tracking-tight">{{ $selected->pet_name }}</h1>
+                    <h1 class="text-brand-dark text-5xl font-extrabold tracking-tight">{{ $selected->pet_name }}</h1>
                     <p class="mt-3 border-b border-slate-200 pb-4 text-sm text-slate-500">
-                        {{ $selected->breed ? $selected->breed . ' · ' : '' }}{{ $selected->species }} · Registered at Petpertise Mabalacat
+                        {{ $selected->breed ? $selected->breed . ' · ' : '' }}{{ $selected->species }} · Registered at {{ config('clinic.name') }}
                     </p>
 
                     <dl class="mt-5 flex flex-wrap gap-x-12 gap-y-4">
@@ -219,9 +219,9 @@
                 </div>
 
                 <div class="flex w-full flex-col gap-3 lg:w-64">
-                    <a href="{{ route('services') }}" class="flex items-center justify-center rounded-sm bg-slate-900 px-6 py-3 text-[11px] font-bold uppercase tracking-wider text-white hover:bg-slate-800">Book new appointment</a>
-                    <a href="#" class="flex items-center justify-center rounded-sm border border-slate-900 px-6 py-3 text-[11px] font-bold uppercase tracking-wider hover:bg-slate-50">Edit profile</a>
-                    <a href="#" class="flex items-center justify-center rounded-sm border border-slate-900 px-6 py-3 text-[11px] font-bold uppercase tracking-wider hover:bg-slate-50">View digital health card</a>
+                    <a href="{{ route('services') }}" class="flex items-center justify-center rounded-md bg-accent px-6 py-3 text-[11px] font-bold uppercase tracking-wider text-white hover:bg-accent-dark">Book new appointment</a>
+                    <a href="#" class="flex items-center justify-center rounded-md border border-brand px-6 py-3 text-[11px] font-bold uppercase tracking-wider hover:bg-brand-light/40">Edit profile</a>
+                    <a href="#" class="flex items-center justify-center rounded-md border border-brand px-6 py-3 text-[11px] font-bold uppercase tracking-wider hover:bg-brand-light/40">View digital health card</a>
                 </div>
             </div>
         </section>
@@ -231,12 +231,12 @@
             <div class="mx-auto grid max-w-6xl gap-10 px-6 py-14 lg:grid-cols-2">
 
                 <div>
-                    <h2 class="text-sm font-bold">Upcoming</h2>
+                    <h2 class="text-brand-dark text-sm font-bold">Upcoming</h2>
                     <div class="mt-4 space-y-4">
                         @forelse ($upcoming as $a)
                             <div class="flex items-center gap-5 border border-slate-300 bg-white p-4">
                                 <div class="w-16 shrink-0 border border-slate-300 text-center">
-                                    <div class="bg-slate-900 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">{{ $a['month'] }}</div>
+                                    <div class="bg-brand py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">{{ $a['month'] }}</div>
                                     <div class="py-1 text-2xl font-extrabold">{{ $a['day'] }}</div>
                                 </div>
                                 <div class="flex-1">
@@ -253,7 +253,7 @@
                         @endforelse
                     </div>
 
-                    <h2 class="mt-10 text-sm font-bold">Past appointments</h2>
+                    <h2 class="text-brand-dark mt-10 text-sm font-bold">Past appointments</h2>
                     <div class="mt-4 overflow-x-auto border border-slate-300 bg-white">
                         <table class="w-full text-left text-xs">
                             <thead>
@@ -270,7 +270,7 @@
                                         <td class="px-4 py-4">{{ $date }}</td>
                                         <td class="px-4 py-4">{{ $purpose }}</td>
                                         <td class="px-4 py-4">{{ $staff }}</td>
-                                        <td class="px-4 py-4"><span class="rounded-full border border-slate-900 px-3 py-0.5 text-[11px] font-semibold">{{ $status }}</span></td>
+                                        <td class="px-4 py-4"><span class="rounded-full border border-brand px-3 py-0.5 text-[11px] font-semibold">{{ $status }}</span></td>
                                     </tr>
                                 @empty
                                     <tr><td colspan="4" class="px-4 py-8 text-center text-sm text-slate-500">No past appointments yet.</td></tr>
@@ -281,17 +281,17 @@
                 </div>
 
                 <div>
-                    <h2 class="text-sm font-bold">Suggestions for {{ $selected->pet_name }}</h2>
+                    <h2 class="text-brand-dark text-sm font-bold">Suggestions for {{ $selected->pet_name }}</h2>
                     <p class="mt-4 border border-dashed border-slate-300 bg-white px-5 py-8 text-center text-sm text-slate-500">No suggestions yet. They'll appear here once {{ $selected->pet_name }} has appointments or vaccine records.</p>
                 </div>
             </div>
         </section>
 
         {{-- ============ MEDICAL VISIT HISTORY ============ --}}
-        <section id="consultations" class="border-b border-slate-300 bg-slate-50">
+        <section id="consultations" class="border-b border-slate-300 bg-brand-light/40">
             <div class="mx-auto max-w-6xl px-6 py-16">
                 <p class="{{ $label }}">Medical visit history</p>
-                <h2 class="mt-2 text-3xl font-extrabold tracking-tight">Past consultations</h2>
+                <h2 class="text-brand-dark mt-2 text-3xl font-extrabold tracking-tight">Past consultations</h2>
                 <p class="mt-3 max-w-md text-xs leading-relaxed text-slate-500">Records written by your veterinarian after each visit. You can read them but not edit them.</p>
 
                 <div class="mt-8 space-y-4">
@@ -314,7 +314,7 @@
                                     </div>
                                 </div>
                                 <p class="{{ $label }} mt-5">Veterinarian notes</p>
-                                <p class="mt-1.5 border-l-2 border-slate-900 bg-slate-50 px-4 py-3 text-xs leading-relaxed text-slate-600">{{ $c['notes'] }}</p>
+                                <p class="mt-1.5 border-l-2 border-brand bg-brand-light/40 px-4 py-3 text-xs leading-relaxed text-slate-600">{{ $c['notes'] }}</p>
                             </div>
                         </div>
                     @empty
@@ -334,15 +334,15 @@
                 <p class="{{ $label }}">Vaccination record</p>
                 <div class="mt-2 flex flex-wrap items-end justify-between gap-4">
                     <div>
-                        <h2 class="text-3xl font-extrabold tracking-tight">Vaccine Status Tracker</h2>
+                        <h2 class="text-brand-dark text-3xl font-extrabold tracking-tight">Vaccine Status Tracker</h2>
                         <p class="mt-3 text-xs text-slate-500">Status updates automatically from each vaccine's next due date.</p>
                     </div>
-                    <button type="button" class="rounded-sm border border-slate-900 px-6 py-2.5 text-[11px] font-bold uppercase tracking-wider hover:bg-slate-50">Print card</button>
+                    <button type="button" class="rounded-md border border-brand px-6 py-2.5 text-[11px] font-bold uppercase tracking-wider hover:bg-brand-light/40">Print card</button>
                 </div>
 
                 <div class="mt-8 overflow-x-auto border border-slate-300 bg-white">
                     <table class="w-full min-w-[56rem] text-left text-xs">
-                        <thead class="border-b border-slate-300 bg-slate-50">
+                        <thead class="border-b border-slate-300 bg-brand-light/40">
                             <tr class="{{ $label }}">
                                 <th class="px-4 py-4 font-bold">Against</th>
                                 <th class="px-4 py-4 font-bold">Date given</th>
@@ -361,7 +361,7 @@
                                         <p class="font-bold">{{ $v['name'] }}</p>
                                         <div class="mt-3 flex flex-wrap gap-1.5">
                                             @foreach ($v['tags'] as $tag)
-                                                <span class="border border-slate-300 bg-slate-50 px-2 py-0.5 text-[10px]">{{ $tag }}</span>
+                                                <span class="border border-slate-300 bg-brand-light/40 px-2 py-0.5 text-[10px]">{{ $tag }}</span>
                                             @endforeach
                                         </div>
                                     </td>
@@ -383,7 +383,7 @@
                         <div class="border-t border-slate-300 bg-white px-4 py-4">{{ $pager($vaccinePages) }}</div>
                     @endif
 
-                    <div class="border-t border-slate-300 bg-slate-50 px-4 py-4 text-[11px] text-slate-500">
+                    <div class="border-t border-slate-300 bg-brand-light/40 px-4 py-4 text-[11px] text-slate-500">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <p class="flex flex-wrap items-center gap-x-5">
                                 <span class="flex items-center gap-1.5"><span class="size-2 rounded-full bg-green-600"></span>Up to date</span>

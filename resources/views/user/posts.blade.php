@@ -8,8 +8,8 @@
         $cur = $p->currentPage();
         $last = $p->lastPage();
         $pages = collect([1, $last])->merge(range(max(1, $cur - 1), min($last, $cur + 1)))->unique()->sort()->values();
-        $base = 'inline-flex min-w-9 items-center justify-center rounded-sm border px-3 py-2 text-xs font-bold';
-        $link = fn ($url, $text) => '<a href="' . e($url) . '" class="' . $base . ' border-slate-300 bg-white hover:border-slate-900">' . $text . '</a>';
+        $base = 'inline-flex min-w-9 items-center justify-center rounded-md border px-3 py-2 text-xs font-bold';
+        $link = fn ($url, $text) => '<a href="' . e($url) . '" class="' . $base . ' border-slate-300 bg-white hover:border-brand">' . $text . '</a>';
 
         $html = $p->onFirstPage()
             ? '<span class="' . $base . ' cursor-not-allowed border-slate-200 text-slate-300">Previous</span>'
@@ -21,7 +21,7 @@
                 $html .= '<span class="px-1 text-slate-400">…</span>';
             }
             $html .= $n === $cur
-                ? '<span aria-current="page" class="' . $base . ' border-slate-900 bg-slate-900 text-white">' . $n . '</span>'
+                ? '<span aria-current="page" class="' . $base . ' border-brand bg-brand text-white">' . $n . '</span>'
                 : $link($p->url($n), $n);
             $before = $n;
         }
@@ -43,7 +43,7 @@
     };
     $intro = match ($type) {
         'advisories' => 'Health advisories from our veterinarian about illnesses and precautions every pet owner should know about. Check here for the latest.',
-        'events' => 'Events run by Mabalacat Pet Clinic. Anyone can read about them. Open one to sign your pets up.',
+        'events' => 'Events run by ' . config('clinic.name') . '. Anyone can read about them. Open one to sign your pets up.',
         default => 'Health advisories from our veterinarian and community events run by the clinic, all in one place. Open an event to sign your pets up.',
     };
 @endphp
@@ -52,13 +52,13 @@
 <x-layouts.app title="Posts">
 
     {{-- ============ HEADER + SEARCH + FILTER ============ --}}
-    <section class="border-b border-slate-300">
+    <section class="border-b border-slate-300 bg-gradient-to-b from-brand-light via-white to-white">
         <div class="mx-auto max-w-6xl px-6 py-16">
-            <p class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+            <p class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-accent">
                 <span class="inline-block size-2.5 border border-slate-400"></span>
                 Posts
             </p>
-            <h1 class="mt-4 text-4xl font-extrabold leading-tight tracking-tight md:text-5xl">{{ $heading }}</h1>
+            <h1 class="text-brand-dark mt-4 text-4xl font-extrabold leading-tight tracking-tight md:text-5xl">{{ $heading }}</h1>
             <p class="mt-4 max-w-2xl leading-relaxed text-slate-600">{{ $intro }}</p>
 
             <form method="GET" action="{{ route('posts.index') }}" role="search" class="mt-8 flex max-w-xl gap-3">
@@ -69,18 +69,18 @@
                     <svg viewBox="0 0 24 24" class="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 fill-none stroke-current stroke-2 text-slate-400" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
                     <input type="search" name="q" value="{{ $q }}" maxlength="100" autocomplete="off" aria-label="Search posts"
                         placeholder="Search by title or text…"
-                        class="w-full rounded-sm border border-slate-300 bg-white py-3 pl-10 pr-3 text-sm placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900">
+                        class="w-full rounded-md border border-slate-300 bg-white py-3 pl-10 pr-3 text-sm placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand">
                 </div>
-                <button type="submit" class="rounded-sm bg-slate-900 px-6 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-slate-800">Search</button>
+                <button type="submit" class="rounded-md bg-brand px-6 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-brand-dark">Search</button>
             </form>
 
             <nav class="mt-6 flex flex-wrap gap-2" aria-label="Filter posts">
                 @foreach ($chips as $key => $text)
                     <a href="{{ $typeUrl($key) }}" @if ($type === $key) aria-current="page" @endif
                         @class([
-                            'rounded-sm border px-4 py-2 text-xs font-bold uppercase tracking-wider',
-                            'border-slate-900 bg-slate-900 text-white' => $type === $key,
-                            'border-slate-300 bg-white hover:border-slate-900' => $type !== $key,
+                            'rounded-md border px-4 py-2 text-xs font-bold uppercase tracking-wider',
+                            'border-brand bg-brand text-white' => $type === $key,
+                            'border-slate-300 bg-white hover:border-brand' => $type !== $key,
                         ])>{{ $text }}</a>
                 @endforeach
             </nav>
@@ -88,10 +88,10 @@
     </section>
 
     @if ($q !== '')
-        <div class="border-b border-slate-300 bg-slate-50">
+        <div class="border-b border-slate-300 bg-brand-light/40">
             <p class="mx-auto max-w-6xl px-6 py-4 text-sm text-slate-600">
                 Results for <span class="font-semibold text-slate-900">&ldquo;{{ $q }}&rdquo;</span>
-                <a href="{{ $type === 'all' ? route('posts.index') : route('posts.index', ['type' => $type]) }}" class="ml-3 font-semibold underline underline-offset-4 hover:text-slate-900">Clear search</a>
+                <a href="{{ $type === 'all' ? route('posts.index') : route('posts.index', ['type' => $type]) }}" class="ml-3 font-semibold underline underline-offset-4 hover:text-brand">Clear search</a>
             </p>
         </div>
     @endif
@@ -100,7 +100,7 @@
     @if ($type !== 'advisories')
         <section class="border-b border-slate-300">
             <div class="mx-auto max-w-6xl px-6 py-14">
-                <h2 class="text-2xl font-extrabold tracking-tight">Upcoming events</h2>
+                <h2 class="text-brand-dark text-2xl font-extrabold tracking-tight">Upcoming events</h2>
 
                 <div class="mt-6 space-y-4">
                     @forelse ($upcoming as $event)
@@ -116,7 +116,7 @@
                 </div>
 
                 @if ($type === 'events' && $past->isNotEmpty())
-                    <h2 class="mt-16 text-2xl font-extrabold tracking-tight">Past events</h2>
+                    <h2 class="text-brand-dark mt-16 text-2xl font-extrabold tracking-tight">Past events</h2>
 
                     <div class="mt-6 space-y-4">
                         @foreach ($past as $event)
@@ -130,10 +130,10 @@
 
     {{-- ============ DISEASE UPDATES (All and Disease updates) ============ --}}
     @if ($type !== 'events')
-        <section class="bg-slate-50">
+        <section class="bg-brand-light/40">
             <div class="mx-auto max-w-6xl px-6 py-14">
                 @if ($type === 'all')
-                    <h2 class="mb-6 text-2xl font-extrabold tracking-tight">Disease updates</h2>
+                    <h2 class="text-brand-dark mb-6 text-2xl font-extrabold tracking-tight">Disease updates</h2>
                 @endif
 
                 @if ($posts->isEmpty())
@@ -146,11 +146,11 @@
                 @else
                     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                         @foreach ($posts as $p)
-                            <a href="{{ route('posts.show', $p) }}" class="group flex flex-col border border-slate-300 bg-white hover:border-slate-900">
+                            <a href="{{ route('posts.show', $p) }}" class="group flex flex-col border border-slate-300 bg-white hover:border-brand">
                                 @if ($p->thumbnail_url)
                                     <img src="{{ $p->thumbnail_url }}" alt="" loading="lazy" class="aspect-[16/10] w-full border-b border-slate-200 object-cover">
                                 @else
-                                    <div class="flex aspect-[16/10] w-full items-center justify-center border-b border-slate-200 bg-slate-100 text-slate-400" aria-hidden="true">
+                                    <div class="flex aspect-[16/10] w-full items-center justify-center border-b border-slate-200 bg-brand-light/70 text-slate-400" aria-hidden="true">
                                         <svg viewBox="0 0 24 24" class="size-10 fill-none stroke-current stroke-[1.5]"><path d="M20 13c0 5-3.5 7.5-7.7 8.9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1Z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
                                     </div>
                                 @endif

@@ -1,16 +1,16 @@
 @php
-    $inputClass = 'mt-1.5 w-full rounded-sm border border-slate-300 bg-white px-3 py-2.5 text-sm placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900 disabled:bg-slate-100 disabled:text-slate-400';
-    $filterBase = 'rounded-sm border border-slate-300 bg-white py-3 text-sm placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900';
+    $inputClass = 'mt-1.5 w-full rounded-md border border-slate-300 bg-white px-3 py-2.5 text-sm placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand disabled:bg-brand-light/70 disabled:text-slate-400';
+    $filterBase = 'rounded-md border border-slate-300 bg-white py-3 text-sm placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand';
     $labelClass = 'block text-[11px] font-bold uppercase tracking-wider text-slate-500';
     $icon = 'size-5 fill-none stroke-current stroke-[1.75]';
-    $btnDark = 'rounded-sm bg-slate-900 px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-slate-800';
-    $btnLine = 'rounded-sm border border-slate-900 px-6 py-3.5 text-xs font-bold uppercase tracking-wider hover:bg-slate-50';
-    $iconBtn = 'inline-flex size-9 items-center justify-center rounded-sm border border-slate-300 text-slate-700 hover:border-slate-900 hover:text-slate-900';
+    $btnDark = 'rounded-md bg-brand px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-brand-dark';
+    $btnLine = 'rounded-md border border-brand px-6 py-3.5 text-xs font-bold uppercase tracking-wider hover:bg-brand-light/40';
+    $iconBtn = 'inline-flex size-9 items-center justify-center rounded-md border border-slate-300 text-slate-700 hover:border-brand hover:text-brand';
     $path = parse_url(route('staff.posts'), PHP_URL_PATH);
 
     $badge = fn (string $s) => match ($s) {
-        'Live' => 'bg-slate-900 text-white',
-        'Draft' => 'border border-dashed border-slate-400 bg-slate-100 text-slate-500',
+        'Live' => 'bg-brand text-white',
+        'Draft' => 'border border-dashed border-slate-400 bg-brand-light/70 text-slate-500',
         'Cancelled' => 'border border-red-300 bg-red-50 text-red-700',
         'Completed' => 'border border-green-300 bg-green-50 text-green-800',
         default => 'border border-slate-300 bg-white text-slate-500',
@@ -50,8 +50,8 @@
         $cur = $p->currentPage();
         $last = $p->lastPage();
         $pages = collect([1, $last])->merge(range(max(1, $cur - 1), min($last, $cur + 1)))->unique()->sort()->values();
-        $base = 'inline-flex min-w-9 items-center justify-center rounded-sm border px-3 py-2 text-xs font-bold';
-        $link = fn ($url, $text) => '<a data-region="' . $region . '" href="' . e($url) . '" class="' . $base . ' border-slate-300 hover:border-slate-900">' . $text . '</a>';
+        $base = 'inline-flex min-w-9 items-center justify-center rounded-md border px-3 py-2 text-xs font-bold';
+        $link = fn ($url, $text) => '<a data-region="' . $region . '" href="' . e($url) . '" class="' . $base . ' border-slate-300 hover:border-brand">' . $text . '</a>';
 
         $html = $p->onFirstPage()
             ? '<span class="' . $base . ' cursor-not-allowed border-slate-200 text-slate-300">Previous</span>'
@@ -63,7 +63,7 @@
                 $html .= '<span class="px-1 text-slate-400">…</span>';
             }
             $html .= $n === $cur
-                ? '<span aria-current="page" class="' . $base . ' border-slate-900 bg-slate-900 text-white">' . $n . '</span>'
+                ? '<span aria-current="page" class="' . $base . ' border-brand bg-brand text-white">' . $n . '</span>'
                 : $link($p->url($n), $n);
             $before = $n;
         }
@@ -85,7 +85,7 @@
 
         <div id="ps-flash">
             @if (session('status'))
-                <div class="mb-6 border border-slate-300 bg-slate-50 px-4 py-3 text-sm" role="status">{{ session('status') }}</div>
+                <div class="mb-6 border border-slate-300 bg-brand-light/40 px-4 py-3 text-sm" role="status">{{ session('status') }}</div>
             @endif
             @if (session('warning'))
                 <div class="mb-6 border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="alert">{{ session('warning') }}</div>
@@ -99,21 +99,21 @@
                 {{-- ============ LIST ============ --}}
                 <div class="flex flex-wrap items-end justify-between gap-6">
                     <div>
-                        <p class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                        <p class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-accent">
                             <span class="inline-block size-2 border border-slate-500"></span>Public health communications
                         </p>
-                        <h1 class="mt-5 text-5xl font-extrabold tracking-tight">Advisories &amp; events</h1>
+                        <h1 class="text-brand-dark mt-5 text-5xl font-extrabold tracking-tight">Advisories &amp; events</h1>
                         <p class="mt-2 max-w-xl text-slate-500">Write and publish disease advisories and community events for pet owners, and manage the ones already posted.</p>
                     </div>
 
                     <div class="flex flex-wrap gap-3">
                         <a href="{{ route('staff.posts', ['view' => 'builder']) }}"
-                            class="flex items-center gap-2 rounded-sm bg-slate-900 px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-slate-800">
+                            class="flex items-center gap-2 rounded-md bg-brand px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-brand-dark">
                             <svg viewBox="0 0 24 24" class="{{ $icon }} size-4" aria-hidden="true">{!! $icons['plus'] !!}</svg>
                             New advisory
                         </a>
                         <a href="{{ route('staff.posts', ['view' => 'builder', 'new' => 'event']) }}"
-                            class="flex items-center gap-2 rounded-sm border border-slate-900 px-5 py-3.5 text-xs font-bold uppercase tracking-wider hover:bg-slate-50">
+                            class="flex items-center gap-2 rounded-md border border-brand px-5 py-3.5 text-xs font-bold uppercase tracking-wider hover:bg-brand-light/40">
                             <svg viewBox="0 0 24 24" class="{{ $icon }} size-4" aria-hidden="true">{!! $icons['plus'] !!}</svg>
                             New event
                         </a>
@@ -122,15 +122,15 @@
 
                 <div class="mt-10 grid divide-y divide-slate-200 border border-slate-200 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
                     <div class="p-6">
-                        <p class="flex items-center gap-2 text-sm text-slate-500"><span class="inline-block size-3 bg-slate-900"></span>Live advisories</p>
+                        <p class="flex items-center gap-2 text-sm text-slate-500"><span class="inline-block size-3 bg-brand"></span>Live advisories</p>
                         <p class="mt-2 text-4xl font-extrabold">{{ $stats['live_advisories'] }}</p>
                     </div>
                     <div class="p-6">
-                        <p class="flex items-center gap-2 text-sm text-slate-500"><span class="inline-block size-3 bg-slate-900"></span>Live events</p>
+                        <p class="flex items-center gap-2 text-sm text-slate-500"><span class="inline-block size-3 bg-brand"></span>Live events</p>
                         <p class="mt-2 text-4xl font-extrabold">{{ $stats['live_events'] }}</p>
                     </div>
                     <div class="p-6">
-                        <p class="flex items-center gap-2 text-sm text-slate-500"><span class="inline-block size-3 border border-dashed border-slate-500 bg-slate-100"></span>Drafts</p>
+                        <p class="flex items-center gap-2 text-sm text-slate-500"><span class="inline-block size-3 border border-dashed border-slate-500 bg-brand-light/70"></span>Drafts</p>
                         <p class="mt-2 text-4xl font-extrabold">{{ $stats['drafts'] }}</p>
                     </div>
                     <div class="p-6">
@@ -142,10 +142,10 @@
                 </div>
 
                 <div class="mt-12">
-                    <p class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                    <p class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-accent">
                         <span class="inline-block size-2 border border-slate-500"></span>Content management
                     </p>
-                    <h2 class="mt-4 text-3xl font-extrabold tracking-tight">All posts</h2>
+                    <h2 class="text-brand-dark mt-4 text-3xl font-extrabold tracking-tight">All posts</h2>
 
                     <form id="ps-filters" method="GET" action="{{ route('staff.posts') }}" role="search" class="mt-6 grid gap-3 sm:grid-cols-[1fr_auto_auto_auto]">
                         <div class="relative">
@@ -183,7 +183,7 @@
                         @else
                             <div class="overflow-x-auto">
                                 <table class="w-full min-w-[52rem] text-left text-sm">
-                                    <thead class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                    <thead class="bg-brand-light/40 text-[11px] font-bold uppercase tracking-wider text-slate-500">
                                         <tr>
                                             <th class="px-5 py-4">Ref ID</th>
                                             <th class="px-3 py-4">Title &amp; preview</th>
@@ -195,7 +195,7 @@
                                     </thead>
                                     <tbody class="divide-y divide-slate-200 border-t border-slate-200">
                                         @foreach ($posts as $p)
-                                            <tr class="align-top hover:bg-slate-50">
+                                            <tr class="align-top hover:bg-brand-light/40">
                                                 <td class="whitespace-nowrap px-5 py-5 text-slate-500">#{{ $p->code }}</td>
                                                 <td class="max-w-sm px-3 py-5">
                                                     <p class="font-semibold">{{ $p->title }}</p>
@@ -218,15 +218,15 @@
                                                     <p class="mt-1 text-slate-500">{{ $p->excerpt }}</p>
                                                 </td>
                                                 <td class="px-3 py-5">
-                                                    <span class="inline-block whitespace-nowrap rounded-sm border border-slate-900 px-2.5 py-1 text-xs font-semibold">{{ $p->type_label }}</span>
+                                                    <span class="inline-block whitespace-nowrap rounded-md border border-brand px-2.5 py-1 text-xs font-semibold">{{ $p->type_label }}</span>
                                                 </td>
                                                 <td class="whitespace-nowrap px-3 py-5">{{ $p->date_posted->format('M j, Y') }}</td>
                                                 <td class="px-3 py-5">
-                                                    <span class="inline-block whitespace-nowrap rounded-sm px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider {{ $badge($p->status) }}">{{ $p->status }}</span>
+                                                    <span class="inline-block whitespace-nowrap rounded-md px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider {{ $badge($p->status) }}">{{ $p->status }}</span>
                                                     @if ($p->isEvent() && $p->isCancelled())
-                                                        <span class="mt-1 inline-block whitespace-nowrap rounded-sm px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider {{ $badge('Cancelled') }}">Cancelled</span>
+                                                        <span class="mt-1 inline-block whitespace-nowrap rounded-md px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider {{ $badge('Cancelled') }}">Cancelled</span>
                                                     @elseif ($p->status === 'Live' && $p->isCompleted())
-                                                        <span class="mt-1 inline-block whitespace-nowrap rounded-sm px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider {{ $badge('Completed') }}">Completed</span>
+                                                        <span class="mt-1 inline-block whitespace-nowrap rounded-md px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider {{ $badge('Completed') }}">Completed</span>
                                                     @endif
                                                 </td>
                                                 <td class="px-5 py-4">
@@ -281,7 +281,7 @@
                         @endif
 
                         @if ($posts->hasPages())
-                            <div class="border-t border-slate-200 bg-slate-50 px-5 py-4">
+                            <div class="border-t border-slate-200 bg-brand-light/40 px-5 py-4">
                                 {{ $pager($posts, 'ps-results') }}
                             </div>
                         @endif
@@ -297,19 +297,19 @@
                     $noun = $isEvent ? 'event' : 'advisory';
                 @endphp
 
-                <a href="{{ route('staff.posts') }}" class="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-slate-500 hover:text-slate-900">
+                <a href="{{ route('staff.posts') }}" class="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-slate-500 hover:text-brand">
                     <svg viewBox="0 0 24 24" class="{{ $icon }} size-4" aria-hidden="true">{!! $icons['chevron-left'] !!}</svg>Back to all posts
                 </a>
 
-                <p class="mt-5 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <p class="mt-5 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-accent">
                     <span class="inline-block size-2 border border-slate-500"></span>{{ $isEdit ? ($isEvent ? 'Event ' : 'Advisory ') . $post->code : 'New ' . $noun }}
                 </p>
-                <h1 class="mt-3 text-4xl font-extrabold tracking-tight">{{ $isEdit ? 'Edit ' . $noun : 'Create ' . $noun }}</h1>
+                <h1 class="text-brand-dark mt-3 text-4xl font-extrabold tracking-tight">{{ $isEdit ? 'Edit ' . $noun : 'Create ' . $noun }}</h1>
                 <p class="mt-2 max-w-xl text-slate-500">Add blocks to build the page. Each block has one, two or three sections, and each section holds either text or one picture.</p>
 
                 @if ($isEdit)
                     <p class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-500">
-                        <span class="inline-block whitespace-nowrap rounded-sm px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider {{ $badge($status) }}">{{ $status }}</span>
+                        <span class="inline-block whitespace-nowrap rounded-md px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider {{ $badge($status) }}">{{ $status }}</span>
                         <span>Posted {{ $post->date_posted->format('M j, Y') }}@if ($post->staff) by {{ $post->staff->full_name }}@endif</span>
                     </p>
                 @endif
@@ -367,7 +367,7 @@
                             <div class="mt-4 grid gap-4 sm:grid-cols-[2fr_1fr]">
                                 <div>
                                     <label for="ps-location" class="{{ $labelClass }}">Location</label>
-                                    <input id="ps-location" type="text" name="location" maxlength="150" value="{{ $val('post', 'location', $post?->location ?? '') }}" placeholder="e.g. Mabalacat City Plaza" class="{{ $inputClass }}">
+                                    <input id="ps-location" type="text" name="location" maxlength="150" value="{{ $val('post', 'location', $post?->location ?? '') }}" placeholder="e.g. {{ config('clinic.city') }} City Plaza" class="{{ $inputClass }}">
                                 </div>
                                 <div>
                                     <label for="ps-capacity" class="{{ $labelClass }}">Capacity (pets)</label>
@@ -389,10 +389,10 @@
                             <div class="mt-3 flex flex-wrap gap-3">
                                 @foreach ([1 => 'One section', 2 => 'Two sections', 3 => 'Three sections'] as $n => $text)
                                     <button type="button" data-add="{{ $n }}"
-                                        class="flex items-center gap-3 rounded-sm border border-slate-300 bg-white px-4 py-3 text-sm font-semibold hover:border-slate-900">
+                                        class="flex items-center gap-3 rounded-md border border-slate-300 bg-white px-4 py-3 text-sm font-semibold hover:border-brand">
                                         <span class="flex h-6 w-10 gap-0.5" aria-hidden="true">
                                             @for ($i = 0; $i < $n; $i++)
-                                                <span class="flex-1 border border-slate-500 bg-slate-100"></span>
+                                                <span class="flex-1 border border-slate-500 bg-brand-light/70"></span>
                                             @endfor
                                         </span>
                                         {{ $text }}
@@ -420,17 +420,17 @@
 
             @else
                 {{-- ============ PREVIEW ============ --}}
-                <a href="{{ route('staff.posts') }}" class="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-slate-500 hover:text-slate-900">
+                <a href="{{ route('staff.posts') }}" class="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-slate-500 hover:text-brand">
                     <svg viewBox="0 0 24 24" class="{{ $icon }} size-4" aria-hidden="true">{!! $icons['chevron-left'] !!}</svg>Back to all posts
                 </a>
 
-                <div class="mt-5 flex flex-wrap items-center justify-between gap-4 border border-slate-300 bg-slate-50 px-5 py-4">
+                <div class="mt-5 flex flex-wrap items-center justify-between gap-4 border border-slate-300 bg-brand-light/40 px-5 py-4">
                     <p class="flex flex-wrap items-center gap-3 text-sm text-slate-600">
-                        <span class="inline-block whitespace-nowrap rounded-sm px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider {{ $badge($post->status) }}">{{ $post->status }}</span>
+                        <span class="inline-block whitespace-nowrap rounded-md px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider {{ $badge($post->status) }}">{{ $post->status }}</span>
                         @if ($post->isEvent() && $post->isCancelled())
-                            <span class="inline-block whitespace-nowrap rounded-sm px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider {{ $badge('Cancelled') }}">Cancelled</span>
+                            <span class="inline-block whitespace-nowrap rounded-md px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider {{ $badge('Cancelled') }}">Cancelled</span>
                         @elseif ($post->status === 'Live' && $post->isCompleted())
-                            <span class="inline-block whitespace-nowrap rounded-sm px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider {{ $badge('Completed') }}">Completed</span>
+                            <span class="inline-block whitespace-nowrap rounded-md px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider {{ $badge('Completed') }}">Completed</span>
                             @if ($post->completedEarly())
                                 <span class="text-xs text-slate-500">Marked complete early on {{ $post->completed_at->format('M j, g:i A') }}.</span>
                             @endif
@@ -441,14 +441,14 @@
                         @if ($post->isEvent() && $post->status === 'Live' && ! $post->isCancelled() && ! $post->hasEnded() && $post->starts_at && $post->starts_at->isPast())
                             <form method="POST" action="{{ route('staff.posts.complete', $post) }}">
                                 @csrf @method('PATCH')
-                                <button type="submit" class="rounded-sm border border-green-700 px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-green-800 hover:bg-green-50"
+                                <button type="submit" class="rounded-md border border-green-700 px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-green-800 hover:bg-green-50"
                                     data-confirm="Mark this event as complete? It ends now instead of at {{ $post->ends_at->format('g:i A') }}. Sign-ups stay on record and nobody is notified.">Mark complete</button>
                             </form>
                         @endif
                         @if ($post->isEvent() && $post->status === 'Live' && ! $post->isCancelled() && $post->ends_at && ! $post->hasEnded())
                             <form method="POST" action="{{ route('staff.posts.cancel', $post) }}">
                                 @csrf @method('PATCH')
-                                <button type="submit" class="rounded-sm border border-red-700 px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-red-700 hover:bg-red-50"
+                                <button type="submit" class="rounded-md border border-red-700 px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-red-700 hover:bg-red-50"
                                     data-confirm="Cancel this event? Sign-ups close, the event stays visible with a Cancelled label, and {{ $signupStats['pets'] }} signed-up {{ \Illuminate\Support\Str::plural('pet', $signupStats['pets']) }} will be emailed and texted to their owners.">Cancel event</button>
                             </form>
                         @endif
@@ -457,10 +457,10 @@
                 </div>
 
                 <article class="mx-auto mt-10 max-w-3xl">
-                    <p class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                    <p class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-accent">
                         <span class="inline-block size-2 border border-slate-500"></span>{{ $post->type_label }}
                     </p>
-                    <h1 class="mt-4 text-4xl font-extrabold tracking-tight">{{ $post->title }}</h1>
+                    <h1 class="text-brand-dark mt-4 text-4xl font-extrabold tracking-tight">{{ $post->title }}</h1>
                     <p class="mt-3 text-sm text-slate-500">
                         {{ $post->date_posted->format('F j, Y') }}@if ($post->staff) · {{ $post->staff->full_name }}@endif
                     </p>
@@ -495,10 +495,10 @@
                 @if ($post->isEvent())
                     {{-- Sign-up list: staff only. Owners and visitors never see who signed up. --}}
                     <section id="ps-signups" class="mx-auto mt-14 max-w-5xl scroll-mt-6">
-                        <p class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                        <p class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-accent">
                             <span class="inline-block size-2 border border-slate-500"></span>Sign-ups
                         </p>
-                        <h2 class="mt-3 text-2xl font-extrabold tracking-tight">Sign-up list</h2>
+                        <h2 class="text-brand-dark mt-3 text-2xl font-extrabold tracking-tight">Sign-up list</h2>
 
                         <div class="mt-5 border border-slate-200 bg-white">
                             @if ($signupStats['pets'] === 0)
@@ -521,7 +521,7 @@
                                     @else
                                         <div class="overflow-x-auto">
                                             <table class="w-full min-w-[52rem] text-left text-sm">
-                                                <thead class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                                <thead class="bg-brand-light/40 text-[11px] font-bold uppercase tracking-wider text-slate-500">
                                                     <tr>
                                                         <th class="px-5 py-3">Owner</th>
                                                         <th class="px-3 py-3">Event ID</th>
@@ -555,7 +555,7 @@
                                         </div>
                                     @endif
 
-                                    <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-slate-50 px-5 py-3">
+                                    <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-brand-light/40 px-5 py-3">
                                         <p class="text-sm font-semibold">
                                             Total: {{ $signupStats['pets'] }} {{ \Illuminate\Support\Str::plural('pet', $signupStats['pets']) }}
                                             from {{ $signupStats['owners'] }} {{ \Illuminate\Support\Str::plural('owner', $signupStats['owners']) }}
@@ -755,12 +755,7 @@
                 var form = e.target;
                 if (!(form instanceof HTMLFormElement) || !form.closest('#ps-main')) return;
 
-                var message = e.submitter && e.submitter.dataset.confirm;
-                if (message && !window.confirm(message)) {
-                    e.preventDefault();
-                    return;
-                }
-
+                // data-confirm questions are asked first by the site-wide dialog (resources/js/app.js)
                 e.preventDefault();
 
                 if (form.id === 'ps-filters') {
@@ -797,7 +792,7 @@
             var NAMES = { 1: 'One section', 2: 'Two sections', 3: 'Three sections' };
             var SMALL = 'text-xs font-semibold underline underline-offset-4 hover:text-slate-600 disabled:cursor-not-allowed disabled:text-slate-300 disabled:no-underline';
             var SMALL_DANGER = 'text-xs font-semibold text-red-700 underline underline-offset-4 hover:text-red-900';
-            var TILE = 'rounded-sm border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold hover:border-slate-900';
+            var TILE = 'rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold hover:border-brand';
 
             function h(tag, props, kids) {
                 var el = document.createElement(tag);
@@ -925,7 +920,11 @@
 
                 function clearSection(sec) {
                     var filled = (sec.type === 'text' && sec.text.trim() !== '') || sec.type === 'image';
-                    if (filled && !window.confirm('Clear this section?')) return;
+                    if (filled && !sec.confirmedClear) {
+                        window.uiConfirm('Clear this section?', { ok: 'Clear' }).then(function (ok) { if (ok) { sec.confirmedClear = true; clearSection(sec); } });
+                        return;
+                    }
+                    delete sec.confirmedClear;
                     sec.type = 'empty';
                     sec.text = '';
                     sec.path = '';
@@ -937,7 +936,7 @@
                     var box = 'min-w-0 border border-slate-200 p-3';
 
                     if (sec.busy) {
-                        return h('div', { class: box + ' flex min-h-40 items-center justify-center bg-slate-50 text-sm text-slate-500', text: 'Uploading…' });
+                        return h('div', { class: box + ' flex min-h-40 items-center justify-center bg-brand-light/40 text-sm text-slate-500', text: 'Uploading…' });
                     }
 
                     if (sec.type === 'text') {
@@ -964,7 +963,7 @@
                         ]);
                     }
 
-                    return h('div', { class: box + ' flex min-h-40 flex-col items-center justify-center gap-3 border-dashed bg-slate-50' }, [
+                    return h('div', { class: box + ' flex min-h-40 flex-col items-center justify-center gap-3 border-dashed bg-brand-light/40' }, [
                         h('p', { class: CLS.label, text: 'Empty section' }),
                         h('div', { class: 'flex flex-wrap justify-center gap-2' }, [
                             h('button', { type: 'button', class: TILE, text: 'Add text', onclick: function () { sec.type = 'text'; render(); } }),
@@ -981,7 +980,11 @@
                 }
 
                 function remove(index) {
-                    if (hasContent(state[index]) && !window.confirm('Remove this block and everything in it?')) return;
+                    if (hasContent(state[index]) && remove.confirmed !== index) {
+                        window.uiConfirm('Remove this block and everything in it?', { ok: 'Remove' }).then(function (ok) { if (ok) { remove.confirmed = index; remove(index); } });
+                        return;
+                    }
+                    remove.confirmed = null;
                     state.splice(index, 1);
                     render();
                 }

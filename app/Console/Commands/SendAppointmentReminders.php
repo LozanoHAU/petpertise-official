@@ -33,7 +33,7 @@ class SendAppointmentReminders extends Command
             }
 
             SmsSender::send($owner->contact_number, sprintf(
-                'Petpertise reminder: %s for %s tomorrow, %s at %s. Changes: call %s at least %d hours before.',
+                config('clinic.short_name') . ' reminder: %s for %s tomorrow, %s at %s. Changes: call %s at least %d hours before.',
                 $appointment->purpose,
                 $appointment->pet->pet_name,
                 $appointment->starts_at->format('M j'),

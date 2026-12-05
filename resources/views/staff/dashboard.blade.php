@@ -18,8 +18,8 @@
     ];
 
     $statusStyle = [
-        'Confirmed' => 'bg-slate-100 text-slate-700',
-        'Completed' => 'bg-slate-900 text-white',
+        'Confirmed' => 'bg-brand-light/70 text-slate-700',
+        'Completed' => 'bg-brand text-white',
         'Cancelled' => 'bg-white text-slate-500 border border-slate-300',
     ];
 @endphp
@@ -30,10 +30,10 @@
     <section class="mx-auto max-w-6xl px-6 pb-16 pt-14">
         <div class="flex flex-wrap items-end justify-between gap-6">
             <div>
-                <p class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <p class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-accent">
                     <span class="inline-block size-2 border border-slate-500"></span>Staff dashboard
                 </p>
-                <h1 class="mt-5 text-5xl font-extrabold tracking-tight">{{ $greeting }}, {{ $staff->full_name }}</h1>
+                <h1 class="text-brand-dark mt-5 text-5xl font-extrabold tracking-tight">{{ $greeting }}, {{ $staff->full_name }}</h1>
                 <p class="mt-2 text-slate-500">{{ $dateLabel }}</p>
             </div>
 
@@ -48,23 +48,23 @@
 
             {{-- Today's appointments --}}
             <div class="border border-slate-300 p-6 sm:p-8">
-                <p class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <p class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-accent">
                     <span class="inline-block size-2 border border-slate-500"></span>Today
                 </p>
-                <h2 class="mt-3 text-2xl font-bold tracking-tight">Today's appointments</h2>
+                <h2 class="text-brand-dark mt-3 text-2xl font-bold tracking-tight">Today's appointments</h2>
 
                 <p class="mt-6 flex items-end gap-3">
                     <span class="text-7xl font-extrabold leading-none tracking-tight">{{ $total }}</span>
                     <span class="pb-1 text-slate-500">{{ $total === 1 ? 'appointment' : 'appointments' }} scheduled</span>
                 </p>
 
-                <div class="mt-6 flex h-3 w-full gap-0.5 overflow-hidden bg-slate-100" role="img"
+                <div class="mt-6 flex h-3 w-full gap-0.5 overflow-hidden bg-brand-light/70" role="img"
                     aria-label="{{ $confirmed }} confirmed, {{ $completed }} completed">
                     @if ($confirmed > 0)
                         <div class="bg-slate-400" style="flex-grow: {{ $confirmed }}"></div>
                     @endif
                     @if ($completed > 0)
-                        <div class="bg-slate-900" style="flex-grow: {{ $completed }}"></div>
+                        <div class="bg-brand" style="flex-grow: {{ $completed }}"></div>
                     @endif
                 </div>
 
@@ -77,13 +77,13 @@
                     </div>
                     <div class="pl-6">
                         <dt class="flex items-center gap-2 text-sm text-slate-500">
-                            <span class="inline-block size-2.5 bg-slate-900"></span>Completed
+                            <span class="inline-block size-2.5 bg-brand"></span>Completed
                         </dt>
                         <dd class="mt-2 text-3xl font-bold">{{ $completed }}</dd>
                     </div>
                 </dl>
 
-                <div class="mt-6 flex items-center gap-3 bg-slate-100 px-4 py-3 text-sm text-slate-600">
+                <div class="mt-6 flex items-center gap-3 bg-brand-light/70 px-4 py-3 text-sm text-slate-600">
                     <svg viewBox="0 0 24 24" class="{{ $icon }} shrink-0 text-slate-500" aria-hidden="true">{!! $icons['clock'] !!}</svg>
                     @if ($next)
                         <p>
@@ -99,21 +99,21 @@
             </div>
 
             {{-- Vaccination alert --}}
-            <div class="flex flex-col border-2 border-slate-900 p-6 sm:p-8">
+            <div class="flex flex-col border-2 border-brand p-6 sm:p-8">
                 <p class="flex items-center gap-3 text-sm font-bold uppercase tracking-wide">
                     <svg viewBox="0 0 24 24" class="{{ $icon }}" aria-hidden="true">{!! $icons['shield'] !!}</svg>
                     Vaccination alert
                 </p>
 
                 @if (! $vaccination['hasData'])
-                    <div class="mt-6 flex flex-1 flex-col justify-center border border-dashed border-slate-300 bg-slate-50 p-6">
+                    <div class="mt-6 flex flex-1 flex-col justify-center border border-dashed border-slate-300 bg-brand-light/40 p-6">
                         <p class="font-bold">No vaccination data yet</p>
                         <p class="mt-2 text-sm leading-relaxed text-slate-500">
                             Log a vaccination for a patient. Pets with due or overdue boosters will be flagged here.
                         </p>
                     </div>
                 @elseif ($vaccination['overdue'] + $vaccination['due'] === 0)
-                    <div class="mt-6 flex flex-1 flex-col justify-center border border-dashed border-slate-300 bg-slate-50 p-6">
+                    <div class="mt-6 flex flex-1 flex-col justify-center border border-dashed border-slate-300 bg-brand-light/40 p-6">
                         <p class="font-bold">All vaccinations are up to date</p>
                         <p class="mt-2 text-sm leading-relaxed text-slate-500">No pet is overdue or due within {{ \App\Models\Vaccination::DUE_WINDOW_DAYS }} days.</p>
                     </div>
@@ -137,9 +137,9 @@
                                     <span class="block truncate text-xs text-slate-500">{{ $row['vaccine'] }} · {{ $row['owner'] }}</span>
                                 </a>
                                 <span @class([
-                                    'shrink-0 rounded-sm px-2 py-1 text-[10px] font-bold uppercase tracking-wider',
-                                    'bg-slate-900 text-white' => $row['status'] === 'overdue',
-                                    'border border-slate-900' => $row['status'] !== 'overdue',
+                                    'shrink-0 rounded-md px-2 py-1 text-[10px] font-bold uppercase tracking-wider',
+                                    'bg-brand text-white' => $row['status'] === 'overdue',
+                                    'border border-brand' => $row['status'] !== 'overdue',
                                 ])>{{ $row['label'] }}</span>
                             </li>
                         @endforeach
@@ -153,12 +153,12 @@
     </section>
 
     {{-- ============ Quick actions ============ --}}
-    <section class="border-y border-slate-200 bg-slate-50">
+    <section class="border-y border-slate-200 bg-brand-light/40">
         <div class="mx-auto max-w-6xl px-6 py-14">
-            <p class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+            <p class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-accent">
                 <span class="inline-block size-2 border border-slate-500"></span>Shortcuts
             </p>
-            <h2 class="mt-4 text-3xl font-extrabold tracking-tight">Quick actions</h2>
+            <h2 class="text-brand-dark mt-4 text-3xl font-extrabold tracking-tight">Quick actions</h2>
 
             <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                 @foreach ($quickActions as $action)
@@ -167,15 +167,15 @@
                         @class([
                             'flex flex-col items-center px-6 py-10 text-center',
                             'cursor-not-allowed' => ! $action['href'],
-                            'bg-slate-900 text-white' => $action['dark'],
-                            'hover:bg-slate-800' => $action['dark'] && $action['href'],
+                            'bg-brand text-white' => $action['dark'],
+                            'hover:bg-brand-dark' => $action['dark'] && $action['href'],
                             'border border-slate-300 bg-white' => ! $action['dark'],
-                            'hover:border-slate-900' => ! $action['dark'] && $action['href'],
+                            'hover:border-brand' => ! $action['dark'] && $action['href'],
                         ])>
                         <span @class([
                             'flex size-14 items-center justify-center rounded-full',
-                            'bg-slate-700' => $action['dark'],
-                            'bg-slate-100' => ! $action['dark'],
+                            'bg-brand-dark' => $action['dark'],
+                            'bg-brand-light/70' => ! $action['dark'],
                         ])>
                             <svg viewBox="0 0 24 24" class="{{ $icon }}" aria-hidden="true">{!! $icons[$action['icon']] !!}</svg>
                         </span>
@@ -194,19 +194,19 @@
     <section class="mx-auto max-w-6xl px-6 py-14" id="activity">
         <div class="flex flex-wrap items-end justify-between gap-4">
             <div>
-                <p class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <p class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-accent">
                     <span class="inline-block size-2 border border-slate-500"></span>Latest updates
                 </p>
-                <h2 class="mt-4 text-3xl font-extrabold tracking-tight">Recent activity</h2>
+                <h2 class="text-brand-dark mt-4 text-3xl font-extrabold tracking-tight">Recent activity</h2>
             </div>
 
             <div class="flex gap-2 text-sm" role="tablist">
                 @foreach (['all' => 'All', 'booking' => 'Bookings', 'record' => 'Record updates'] as $key => $label)
                     <button type="button" role="tab" data-filter="{{ $key }}"
                         @class([
-                            'rounded-sm border px-4 py-2',
-                            'border-slate-900 bg-slate-900 text-white' => $key === 'all',
-                            'border-slate-200 text-slate-500 hover:text-slate-900' => $key !== 'all',
+                            'rounded-md border px-4 py-2',
+                            'border-brand bg-brand text-white' => $key === 'all',
+                            'border-slate-200 text-slate-500 hover:text-brand' => $key !== 'all',
                         ])>{{ $label }}</button>
                 @endforeach
             </div>
@@ -216,14 +216,14 @@
             <ul class="divide-y divide-slate-200">
                 @foreach ($recent as $item)
                     <li data-type="{{ $item['type'] }}" class="flex flex-wrap items-center gap-4 px-6 py-5">
-                        <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-slate-100">
+                        <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-light/70">
                             <svg viewBox="0 0 24 24" class="{{ $icon }}" aria-hidden="true">{!! $icons[$item['icon']] !!}</svg>
                         </span>
                         <div class="min-w-0 flex-1">
                             <p class="font-medium">{{ $item['title'] }}</p>
                             <p class="mt-0.5 text-sm text-slate-500">{{ $item['subtitle'] }}</p>
                         </div>
-                        <span class="rounded-sm px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider {{ $statusStyle[$item['badge']] ?? 'border border-slate-300 bg-white text-slate-600' }}">{{ $item['badge'] }}</span>
+                        <span class="rounded-md px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider {{ $statusStyle[$item['badge']] ?? 'border border-slate-300 bg-white text-slate-600' }}">{{ $item['badge'] }}</span>
                         <span class="w-28 text-right text-sm text-slate-500">{{ $item['at']->diffForHumans() }}</span>
                     </li>
                 @endforeach
@@ -234,7 +234,7 @@
                 <p class="mt-1 text-sm text-slate-500">Bookings, visits and vaccinations will show up here.</p>
             </div>
 
-            <div class="flex items-center justify-between border-t border-slate-200 bg-slate-50 px-6 py-4 text-sm text-slate-500">
+            <div class="flex items-center justify-between border-t border-slate-200 bg-brand-light/40 px-6 py-4 text-sm text-slate-500">
                 <p>Showing {{ $recent->count() }} of {{ $recentTotal }} {{ $recentTotal === 1 ? 'update' : 'updates' }}</p>
             </div>
         </div>
@@ -253,8 +253,8 @@
                 booking: 'No bookings yet',
                 record: 'No record updates yet',
             };
-            const active = ['border-slate-900', 'bg-slate-900', 'text-white'];
-            const idle = ['border-slate-200', 'text-slate-500', 'hover:text-slate-900'];
+            const active = ['border-brand', 'bg-brand', 'text-white'];
+            const idle = ['border-slate-200', 'text-slate-500', 'hover:text-brand'];
 
             tabs.forEach(tab => tab.addEventListener('click', () => {
                 const filter = tab.dataset.filter;

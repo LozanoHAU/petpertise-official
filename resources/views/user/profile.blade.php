@@ -8,9 +8,9 @@
      * Always:             $owner, $tab, $pets
      */
     $label = 'text-[10px] font-bold uppercase tracking-wider text-slate-500';
-    $input = 'mt-1.5 w-full border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-slate-900 focus-visible:ring-2 focus-visible:ring-slate-900/20';
-    $primary = 'rounded-sm bg-slate-900 px-8 py-3 text-[11px] font-bold uppercase tracking-wider text-white hover:bg-slate-800';
-    $outline = 'rounded-sm border border-slate-900 px-6 py-3 text-[11px] font-bold uppercase tracking-wider hover:bg-slate-50';
+    $input = 'mt-1.5 w-full border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-brand focus-visible:ring-2 focus-visible:ring-brand/20';
+    $primary = 'rounded-md bg-brand px-8 py-3 text-[11px] font-bold uppercase tracking-wider text-white hover:bg-brand-dark';
+    $outline = 'rounded-md border border-brand px-6 py-3 text-[11px] font-bold uppercase tracking-wider hover:bg-brand-light/40';
     $money = fn ($amount) => '₱' . number_format((float) $amount, 2);
     $tabUrl = fn (string $key) => route('profile.show', ['tab' => $key]);
 
@@ -24,10 +24,10 @@
 
     // Same colours as My Pets: green up to date, yellow due soon, red overdue
     $pill = fn (string $status) => match (true) {
-        $status === 'Confirmed' => 'bg-slate-900 text-white border-slate-900',
+        $status === 'Confirmed' => 'bg-brand text-white border-brand',
         str_starts_with($status, 'Due') => 'bg-yellow-50 text-yellow-800 border-yellow-500',
         str_starts_with($status, 'Overdue') => 'bg-red-50 text-red-800 border-red-600',
-        default => 'bg-white text-slate-900 border-slate-900',
+        default => 'bg-white text-slate-900 border-brand',
     };
 
     // Previous 1 2 3 … Next (same look as My Pets)
@@ -39,8 +39,8 @@
         $cur = $p->currentPage();
         $last = $p->lastPage();
         $pages = collect([1, $last])->merge(range(max(1, $cur - 1), min($last, $cur + 1)))->unique()->sort()->values();
-        $base = 'inline-flex min-w-9 items-center justify-center rounded-sm border px-3 py-2 text-xs font-bold';
-        $link = fn ($url, $text) => '<a href="' . e($url) . '" class="' . $base . ' border-slate-300 bg-white hover:border-slate-900">' . $text . '</a>';
+        $base = 'inline-flex min-w-9 items-center justify-center rounded-md border px-3 py-2 text-xs font-bold';
+        $link = fn ($url, $text) => '<a href="' . e($url) . '" class="' . $base . ' border-slate-300 bg-white hover:border-brand">' . $text . '</a>';
 
         $html = $p->onFirstPage()
             ? '<span class="' . $base . ' cursor-not-allowed border-slate-200 text-slate-300">Previous</span>'
@@ -52,7 +52,7 @@
                 $html .= '<span class="px-1 text-slate-400">…</span>';
             }
             $html .= $n === $cur
-                ? '<span aria-current="page" class="' . $base . ' border-slate-900 bg-slate-900 text-white">' . $n . '</span>'
+                ? '<span aria-current="page" class="' . $base . ' border-brand bg-brand text-white">' . $n . '</span>'
                 : $link($p->url($n), $n);
             $before = $n;
         }
@@ -68,17 +68,17 @@
 <x-layouts.app title="Profile">
 
     {{-- ============ HEADER + SECTION TABS ============ --}}
-    <section class="border-b border-slate-300 bg-slate-100">
+    <section class="border-b border-slate-300 bg-brand-light/70 bg-gradient-to-b from-brand-light via-white to-white">
         <div class="mx-auto max-w-6xl px-6 pt-12">
             <div class="flex flex-wrap items-center gap-6">
                 @if ($owner->photo_url)
                     <img src="{{ $owner->photo_url }}" alt="Your profile photo" class="size-20 border border-slate-300 object-cover">
                 @else
-                    <span class="flex size-20 items-center justify-center bg-slate-900 text-3xl font-bold text-white" aria-hidden="true">{{ $owner->initial }}</span>
+                    <span class="flex size-20 items-center justify-center bg-brand text-3xl font-bold text-white" aria-hidden="true">{{ $owner->initial }}</span>
                 @endif
 
                 <div>
-                    <h1 class="text-4xl font-extrabold tracking-tight">{{ $owner->full_name }}</h1>
+                    <h1 class="text-brand-dark text-4xl font-extrabold tracking-tight">{{ $owner->full_name }}</h1>
                     <p class="mt-2 text-sm text-slate-500">Member since {{ $owner->created_at?->format('F Y') }} &middot; {{ $owner->email }}</p>
                 </div>
             </div>
@@ -89,8 +89,8 @@
                        @if ($tab === $key) aria-current="page" @endif
                        @class([
                            'border-b-2 pb-3 text-sm transition-colors',
-                           'border-slate-900 font-semibold text-slate-900' => $tab === $key,
-                           'border-transparent text-slate-500 hover:text-slate-900' => $tab !== $key,
+                           'border-brand font-semibold text-slate-900' => $tab === $key,
+                           'border-transparent text-slate-500 hover:text-brand' => $tab !== $key,
                        ])>{{ $text }}</a>
                 @endforeach
             </nav>
@@ -133,12 +133,12 @@
 
                     {{-- left: upcoming + latest transactions --}}
                     <div>
-                        <h2 class="text-sm font-bold">Upcoming visits</h2>
+                        <h2 class="text-brand-dark text-sm font-bold">Upcoming visits</h2>
                         <div class="mt-4 space-y-4">
                             @forelse ($upcoming->take(3) as $a)
                                 <div class="flex items-center gap-5 border border-slate-300 bg-white p-4">
                                     <div class="w-16 shrink-0 border border-slate-300 text-center">
-                                        <div class="bg-slate-900 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">{{ $a->starts_at->format('M') }}</div>
+                                        <div class="bg-brand py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">{{ $a->starts_at->format('M') }}</div>
                                         <div class="py-1 text-2xl font-extrabold">{{ $a->starts_at->format('j') }}</div>
                                     </div>
                                     <div class="min-w-0 flex-1">
@@ -159,7 +159,7 @@
                         </div>
 
                         <div class="mt-12 flex items-end justify-between gap-4">
-                            <h2 class="text-sm font-bold">Latest transactions</h2>
+                            <h2 class="text-brand-dark text-sm font-bold">Latest transactions</h2>
                             @if ($recent->isNotEmpty())
                                 <a href="{{ $tabUrl('transactions') }}" class="text-xs font-semibold underline underline-offset-4 hover:text-slate-600">See all</a>
                             @endif
@@ -182,10 +182,10 @@
                     {{-- right: vaccines needing attention + pets + contact --}}
                     <div class="space-y-12">
                         <div>
-                            <h2 class="text-sm font-bold">Needs your attention</h2>
+                            <h2 class="text-brand-dark text-sm font-bold">Needs your attention</h2>
                             <div class="mt-4 divide-y divide-slate-200 border border-slate-300 bg-white">
                                 @forelse ($attention as $p)
-                                    <a href="{{ route('pets.index', ['pet' => $p->pet_id]) }}#vaccines" class="flex items-center justify-between gap-4 p-4 hover:bg-slate-50">
+                                    <a href="{{ route('pets.index', ['pet' => $p->pet_id]) }}#vaccines" class="flex items-center justify-between gap-4 p-4 hover:bg-brand-light/40">
                                         <span class="text-sm font-semibold">{{ $p->pet_name }}</span>
                                         <span class="rounded-full border px-3 py-0.5 text-[11px] font-bold {{ $pill($p->vaccination_status === 'overdue' ? 'Overdue' : 'Due soon') }}">{{ $p->vaccination_status === 'overdue' ? 'Vaccine overdue' : 'Vaccine due soon' }}</span>
                                     </a>
@@ -198,25 +198,25 @@
                         </div>
 
                         <div>
-                            <h2 class="text-sm font-bold">Your pets</h2>
+                            <h2 class="text-brand-dark text-sm font-bold">Your pets</h2>
                             <div class="mt-4 flex flex-wrap gap-3">
                                 @foreach ($pets as $p)
-                                    <a href="{{ route('pets.index', ['pet' => $p->pet_id]) }}" class="flex items-center gap-3 border border-slate-300 bg-white py-2 pl-2 pr-5 hover:border-slate-900">
+                                    <a href="{{ route('pets.index', ['pet' => $p->pet_id]) }}" class="flex items-center gap-3 border border-slate-300 bg-white py-2 pl-2 pr-5 hover:border-brand">
                                         @if ($p->photo_url)
-                                            <img src="{{ $p->photo_url }}" alt="" class="size-9 rounded-sm object-cover">
+                                            <img src="{{ $p->photo_url }}" alt="" class="size-9 rounded-md object-cover">
                                         @else
-                                            <span class="flex size-9 items-center justify-center rounded-sm bg-slate-900 text-sm font-bold text-white" aria-hidden="true">{{ $p->initial }}</span>
+                                            <span class="flex size-9 items-center justify-center rounded-md bg-brand text-sm font-bold text-white" aria-hidden="true">{{ $p->initial }}</span>
                                         @endif
                                         <span class="text-sm font-semibold">{{ $p->pet_name }}</span>
                                     </a>
                                 @endforeach
-                                <a href="{{ route('pets.create') }}" class="flex items-center border border-dashed border-slate-400 px-5 py-4 text-sm text-slate-600 hover:border-slate-900 hover:text-slate-900">+ Add pet</a>
+                                <a href="{{ route('pets.create') }}" class="flex items-center border border-dashed border-slate-400 px-5 py-4 text-sm text-slate-600 hover:border-brand hover:text-brand">+ Add pet</a>
                             </div>
                         </div>
 
                         <div>
                             <div class="flex items-end justify-between gap-4">
-                                <h2 class="text-sm font-bold">Contact on file</h2>
+                                <h2 class="text-brand-dark text-sm font-bold">Contact on file</h2>
                                 <a href="{{ $tabUrl('details') }}" class="text-xs font-semibold underline underline-offset-4 hover:text-slate-600">Edit</a>
                             </div>
                             <dl class="mt-4 space-y-4 border border-slate-300 bg-white p-5 text-sm">
@@ -237,11 +237,11 @@
     @if ($tab === 'transactions')
         <section class="border-b border-slate-300">
             <div class="mx-auto max-w-6xl px-6 py-14">
-                <h2 class="text-3xl font-extrabold tracking-tight">Transaction history</h2>
+                <h2 class="text-brand-dark text-3xl font-extrabold tracking-tight">Transaction history</h2>
                 <p class="mt-3 max-w-lg text-xs leading-relaxed text-slate-500">The services the clinic recorded for each completed visit, and the total. Payments are made in person at the clinic, so this is a record of your visits, not a receipt.</p>
 
                 @if ($hasAny)
-                    <form method="GET" action="{{ route('profile.show') }}" class="mt-8 grid gap-4 border border-slate-300 bg-slate-50 p-5 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr_auto] lg:items-end">
+                    <form method="GET" action="{{ route('profile.show') }}" class="mt-8 grid gap-4 border border-slate-300 bg-brand-light/40 p-5 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr_auto] lg:items-end">
                         <input type="hidden" name="tab" value="transactions">
 
                         <div>
@@ -282,15 +282,15 @@
 
                     <div class="mt-4 space-y-3">
                         @forelse ($transactions as $t)
-                            <details class="group border border-slate-300 bg-white open:border-slate-900">
-                                <summary class="grid cursor-pointer list-none items-center gap-x-6 gap-y-1 p-5 marker:hidden hover:bg-slate-50 sm:grid-cols-[7.5rem_1fr_auto_auto] [&::-webkit-details-marker]:hidden">
+                            <details class="group border border-slate-300 bg-white open:border-brand">
+                                <summary class="grid cursor-pointer list-none items-center gap-x-6 gap-y-1 p-5 marker:hidden hover:bg-brand-light/40 sm:grid-cols-[7.5rem_1fr_auto_auto] [&::-webkit-details-marker]:hidden">
                                     <span class="text-sm font-bold">{{ $t->transaction_date->format('M j, Y') }}</span>
                                     <span class="min-w-0">
                                         <span class="block truncate text-sm font-semibold">{{ $t->services_label ?: 'Services' }}</span>
                                         <span class="mt-0.5 block text-xs text-slate-500">{{ $t->appointment?->pet?->pet_name }}{{ $t->appointment?->purpose ? ' · ' . $t->appointment->purpose : '' }}</span>
                                     </span>
                                     <span class="text-sm font-extrabold tabular-nums sm:text-right">{{ $money($t->total_amount) }}</span>
-                                    <span class="hidden size-3 rotate-45 border-b-2 border-r-2 border-slate-900 transition-transform duration-200 group-open:-rotate-[135deg] motion-reduce:transition-none sm:block" aria-hidden="true"></span>
+                                    <span class="hidden size-3 rotate-45 border-b-2 border-r-2 border-brand transition-transform duration-200 group-open:-rotate-[135deg] motion-reduce:transition-none sm:block" aria-hidden="true"></span>
                                 </summary>
 
                                 <div class="border-t border-slate-200 p-5">
@@ -348,7 +348,7 @@
             <div class="mx-auto max-w-6xl px-6 py-14">
                 <div class="flex flex-wrap items-end justify-between gap-4">
                     <div>
-                        <h2 class="text-3xl font-extrabold tracking-tight">My events</h2>
+                        <h2 class="text-brand-dark text-3xl font-extrabold tracking-tight">My events</h2>
                         <p class="mt-3 max-w-xl text-xs leading-relaxed text-slate-500">Community events your pets are signed up to. You can cancel a sign-up on the event page until the event starts.</p>
                     </div>
                     <a href="{{ route('posts.index', ['type' => 'events']) }}" class="{{ $outline }}">Browse events</a>
@@ -365,7 +365,7 @@
                             @endphp
                             <div @class(['flex flex-wrap items-center gap-5 border border-slate-300 bg-white p-4', 'opacity-75' => $isPast])>
                                 <div class="w-16 shrink-0 border border-slate-300 text-center">
-                                    <div class="bg-slate-900 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">{{ $e->starts_at->format('M') }}</div>
+                                    <div class="bg-brand py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">{{ $e->starts_at->format('M') }}</div>
                                     <div class="py-1 text-2xl font-extrabold">{{ $e->starts_at->format('j') }}</div>
                                 </div>
 
@@ -383,8 +383,8 @@
                                     <span @class([
                                         'inline-block whitespace-nowrap border px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider',
                                         'border-red-600 bg-red-50 text-red-800' => $cancelled,
-                                        'border-slate-900 bg-slate-900 text-white' => ! $cancelled && ! $isPast,
-                                        'border-slate-400 bg-slate-100 text-slate-600' => ! $cancelled && $isPast,
+                                        'border-brand bg-brand text-white' => ! $cancelled && ! $isPast,
+                                        'border-slate-400 bg-brand-light/70 text-slate-600' => ! $cancelled && $isPast,
                                     ])>{{ $cancelled ? 'Cancelled' : ($isPast ? 'Completed' : 'Registered') }}</span>
 
                                     @if ($e->status === 'Live')
@@ -415,7 +415,7 @@
 
                 {{-- photo --}}
                 <div>
-                    <h2 class="text-sm font-bold">Profile photo</h2>
+                    <h2 class="text-brand-dark text-sm font-bold">Profile photo</h2>
 
                     @if ($owner->photo_url)
                         <img src="{{ $owner->photo_url }}" alt="Your profile photo" class="mt-4 aspect-square w-full border border-slate-300 object-cover">
@@ -426,7 +426,7 @@
                     {{-- Picking a file submits the form right away --}}
                     <form method="POST" action="{{ route('profile.photo') }}" enctype="multipart/form-data">
                         @csrf
-                        <label class="mt-3 block w-full cursor-pointer border border-slate-300 bg-white py-1.5 text-center text-[11px] font-semibold hover:bg-slate-50">
+                        <label class="mt-3 block w-full cursor-pointer border border-slate-300 bg-white py-1.5 text-center text-[11px] font-semibold hover:bg-brand-light/40">
                             {{ $owner->photo_url ? 'Change photo' : '+ Add photo' }}
                             <input type="file" name="photo" accept="image/png,image/jpeg,image/webp" class="hidden" onchange="this.form.submit()">
                         </label>
@@ -447,7 +447,7 @@
 
                 {{-- details form --}}
                 <div>
-                    <h2 class="text-3xl font-extrabold tracking-tight">Edit details</h2>
+                    <h2 class="text-brand-dark text-3xl font-extrabold tracking-tight">Edit details</h2>
                     <p class="mt-3 max-w-md text-xs leading-relaxed text-slate-500">The clinic uses these to contact you about appointments and vaccine reminders.</p>
 
                     <form method="POST" action="{{ route('profile.update') }}" class="mt-8 max-w-2xl" novalidate>
@@ -481,7 +481,7 @@
                         </div>
 
                         {{-- Only shown when the email is being changed --}}
-                        <div id="confirm-box" @class(['mt-5 border border-slate-300 bg-slate-50 p-4', 'hidden' => ! $errors->details->has('current_password')])>
+                        <div id="confirm-box" @class(['mt-5 border border-slate-300 bg-brand-light/40 p-4', 'hidden' => ! $errors->details->has('current_password')])>
                             <label for="current_password" class="{{ $label }}">Confirm with your password</label>
                             <p class="mt-1 text-xs text-slate-500">You are changing the email you sign in with, so we need your password to be sure it's you.</p>
                             <input id="current_password" name="current_password" type="password" autocomplete="current-password" class="{{ $input }} max-w-sm">
@@ -514,7 +514,7 @@
     @if ($tab === 'security')
         <section class="border-b border-slate-300">
             <div class="mx-auto max-w-6xl px-6 py-14">
-                <h2 class="text-3xl font-extrabold tracking-tight">Change password</h2>
+                <h2 class="text-brand-dark text-3xl font-extrabold tracking-tight">Change password</h2>
                 <p class="mt-3 max-w-md text-xs leading-relaxed text-slate-500">Use at least 8 characters. You stay signed in on this device after changing it.</p>
 
                 <form method="POST" action="{{ route('profile.password') }}" class="mt-8 max-w-md space-y-5" novalidate>

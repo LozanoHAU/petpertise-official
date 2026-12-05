@@ -250,7 +250,7 @@ class BookingController extends Controller
         }
 
         SmsSender::send($owner->contact_number, sprintf(
-            'Petpertise: %s for %s is confirmed on %s at %s. Changes: call %s at least %d hours before.',
+            config('clinic.short_name') . ': %s for %s is confirmed on %s at %s. Changes: call %s at least %d hours before.',
             $appointment->purpose,
             $appointment->pet->pet_name,
             $appointment->starts_at->format('M j'),

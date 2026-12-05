@@ -2,23 +2,24 @@
     // 'signin' or 'signup'. Passed in from the route so /login and /register open the right tab.
     $mode = $mode ?? 'signin';
 
-    $inputClass = 'mt-1.5 w-full rounded-sm border border-slate-300 bg-white px-3.5 py-3 text-sm placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900';
+    $inputClass = 'mt-1.5 w-full rounded-md border border-slate-300 bg-white px-3.5 py-3 text-sm placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand';
     $labelClass = 'block text-[11px] font-bold uppercase tracking-wider text-slate-500';
 @endphp
 
 <x-layouts.app :title="$mode === 'signup' ? 'Sign Up' : 'Sign In'">
-    <section id="auth-page" data-mode="{{ $mode }}" class="border-b border-slate-300 bg-slate-50">
+    <section id="auth-page" data-mode="{{ $mode }}" class="border-b border-slate-300 bg-gradient-to-b from-brand-light via-white to-white">
         <div class="mx-auto grid max-w-6xl gap-10 px-6 py-16 lg:grid-cols-[1fr_1.1fr] lg:items-stretch">
 
             {{-- Left: brand panel --}}
-            <aside class="hidden flex-col justify-between border border-slate-300 bg-slate-900 p-10 text-white lg:flex">
+            <aside class="relative isolate hidden flex-col justify-between overflow-hidden rounded-lg bg-brand-gradient p-10 text-white shadow-lg lg:flex">
+                <div class="paw-pattern absolute inset-0 -z-10 text-white/[0.08]" aria-hidden="true"></div>
                 <div>
-                    <span class="flex size-10 items-center justify-center rounded-md border-2 border-white text-lg font-bold">P</span>
-                    <p class="mt-10 text-[11px] font-bold uppercase tracking-wider text-slate-400">Petpertise &middot; Mabalacat Pet Clinic</p>
-                    <h2 class="mt-3 text-3xl font-extrabold leading-tight tracking-tight">
+                    <img src="{{ asset(config('clinic.logo')) }}" alt="" class="h-12 w-auto rounded-md bg-white p-1">
+                    <p class="mt-10 text-[11px] font-bold uppercase tracking-wider text-white/75">{{ config('clinic.name') }}</p>
+                    <h2 class="text-white mt-3 text-3xl font-extrabold leading-tight tracking-tight">
                         Your pet's health records, all in one place.
                     </h2>
-                    <p class="mt-4 max-w-sm text-sm leading-relaxed text-slate-300">
+                    <p class="mt-4 max-w-sm text-sm leading-relaxed text-white/85">
                         Create an account to register your pets, keep track of their visits, and stay connected with the clinic.
                     </p>
                 </div>
@@ -39,22 +40,22 @@
                 <div class="grid grid-cols-2 border border-slate-300 p-1 text-xs font-bold uppercase tracking-wider" role="tablist">
                     <button type="button" role="tab" data-tab="signin"
                         @class([
-                            'rounded-sm px-4 py-3 transition-colors',
-                            'bg-slate-900 text-white' => $mode === 'signin',
-                            'text-slate-500 hover:text-slate-900' => $mode !== 'signin',
+                            'rounded-md px-4 py-3 transition-colors',
+                            'bg-brand text-white' => $mode === 'signin',
+                            'text-slate-500 hover:text-brand' => $mode !== 'signin',
                         ])>Sign In</button>
                     <button type="button" role="tab" data-tab="signup"
                         @class([
-                            'rounded-sm px-4 py-3 transition-colors',
-                            'bg-slate-900 text-white' => $mode === 'signup',
-                            'text-slate-500 hover:text-slate-900' => $mode !== 'signup',
+                            'rounded-md px-4 py-3 transition-colors',
+                            'bg-brand text-white' => $mode === 'signup',
+                            'text-slate-500 hover:text-brand' => $mode !== 'signup',
                         ])>Sign Up</button>
                 </div>
 
                 {{-- ============ SIGN IN ============ --}}
                 <div data-panel="signin" @class(['hidden' => $mode !== 'signin'])>
-                    <p class="mt-8 text-[11px] font-bold uppercase tracking-wider text-slate-500">Welcome back</p>
-                    <h1 class="mt-2 text-3xl font-extrabold tracking-tight">Sign in to your account</h1>
+                    <p class="mt-8 text-[11px] font-bold uppercase tracking-wider text-accent">Welcome back</p>
+                    <h1 class="text-brand-dark mt-2 text-3xl font-extrabold tracking-tight">Sign in to your account</h1>
 
                     <form method="POST" action="{{ route('login.store') }}" class="mt-8 space-y-5">
                         @csrf
@@ -73,13 +74,13 @@
 
                         <div class="flex items-center justify-between text-sm">
                             <label class="flex items-center gap-2 text-slate-600">
-                                <input type="checkbox" name="remember" class="size-4 rounded-sm border-slate-300 accent-slate-900">
+                                <input type="checkbox" name="remember" class="size-4 rounded-md border-slate-300 accent-brand">
                                 Remember me
                             </label>
                             <a href="#" class="font-semibold underline underline-offset-4 hover:text-slate-600">Forgot password?</a>
                         </div>
 
-                        <button type="submit" class="w-full rounded-sm bg-slate-900 px-6 py-4 text-xs font-bold uppercase tracking-wider text-white hover:bg-slate-800">
+                        <button type="submit" class="w-full rounded-md bg-brand px-6 py-4 text-xs font-bold uppercase tracking-wider text-white hover:bg-brand-dark">
                             Sign In
                         </button>
                     </form>
@@ -92,8 +93,8 @@
 
                 {{-- ============ SIGN UP ============ --}}
                 <div data-panel="signup" @class(['hidden' => $mode !== 'signup'])>
-                    <p class="mt-8 text-[11px] font-bold uppercase tracking-wider text-slate-500">Pet owner registration</p>
-                    <h1 class="mt-2 text-3xl font-extrabold tracking-tight">Create your account</h1>
+                    <p class="mt-8 text-[11px] font-bold uppercase tracking-wider text-accent">Pet owner registration</p>
+                    <h1 class="text-brand-dark mt-2 text-3xl font-extrabold tracking-tight">Create your account</h1>
 
                     <form method="POST" action="{{ route('register.store') }}" class="mt-8 space-y-5">
                         @csrf
@@ -119,7 +120,7 @@
 
                         <div>
                             <label for="address" class="{{ $labelClass }}">Address</label>
-                            <input id="address" type="text" name="address" value="{{ $mode === 'signup' ? old('address') : '' }}" placeholder="Street, Barangay, Mabalacat, Pampanga" autocomplete="street-address" class="{{ $inputClass }}">
+                            <input id="address" type="text" name="address" value="{{ $mode === 'signup' ? old('address') : '' }}" placeholder="Street, Barangay, City, Province" autocomplete="street-address" class="{{ $inputClass }}">
                             <x-field-error bag="register" field="address" />
                         </div>
 
@@ -135,7 +136,7 @@
                             </div>
                         </div>
 
-                        <button type="submit" class="w-full rounded-sm bg-slate-900 px-6 py-4 text-xs font-bold uppercase tracking-wider text-white hover:bg-slate-800">
+                        <button type="submit" class="w-full rounded-md bg-brand px-6 py-4 text-xs font-bold uppercase tracking-wider text-white hover:bg-brand-dark">
                             Create Account
                         </button>
                     </form>
@@ -157,8 +158,8 @@
             const panels = root.querySelectorAll('[data-panel]');
             const urls = { signin: @json(url('/login')), signup: @json(url('/register')) };
             const titles = { signin: 'Sign In', signup: 'Sign Up' };
-            const active = ['bg-slate-900', 'text-white'];
-            const idle = ['text-slate-500', 'hover:text-slate-900'];
+            const active = ['bg-brand', 'text-white'];
+            const idle = ['text-slate-500', 'hover:text-brand'];
 
             function setMode(mode) {
                 panels.forEach(p => p.classList.toggle('hidden', p.dataset.panel !== mode));
@@ -168,7 +169,7 @@
                     t.classList.add(...(on ? active : idle));
                     t.setAttribute('aria-selected', on);
                 });
-                document.title = titles[mode] + ' | Mabalacat Pet Clinic';
+                document.title = titles[mode] + ' | ' + @js(config('clinic.name'));
                 history.replaceState(null, '', urls[mode]);
             }
 

@@ -77,16 +77,16 @@
 <x-layouts.app title="Services">
 
     {{-- Hero --}}
-    <section class="border-b border-slate-200 bg-white">
+    <section class="border-b border-slate-200 bg-gradient-to-b from-brand-light via-white to-white">
         <div class="mx-auto grid max-w-[74rem] items-center gap-12 px-6 py-24 lg:grid-cols-[1.15fr_1fr] lg:px-10">
             <div>
-                <h1 class="text-4xl font-bold leading-tight tracking-tight text-slate-900 sm:text-5xl">Compassionate Care for Every Stage of Your Pet's Life</h1>
+                <h1 class="text-4xl font-bold leading-tight tracking-tight text-brand-dark sm:text-5xl">Compassionate Care for Every Stage of Your Pet's Life</h1>
                 <p class="mt-6 max-w-xl leading-relaxed text-slate-600">We provide gentle, high-quality primary care and personalized attention for your beloved pets. From routine consultations and preventative treatments to grooming and surgery, our dedication is to support your pet's health and happiness.</p>
             </div>
 
-            <aside class="border-2 border-slate-900 bg-slate-50 p-7">
-                <p class="text-xs font-semibold uppercase tracking-wide text-slate-600">Your Assigned Clinic</p>
-                <h2 class="mt-1 text-xl font-bold text-slate-900">Mabalacat Pet Clinic</h2>
+            <aside class="border-2 border-brand bg-brand-light/40 p-7">
+                <p class="text-xs font-semibold uppercase tracking-wide text-accent">Your Assigned Clinic</p>
+                <h2 class="mt-1 text-xl font-bold text-brand-dark">{{ config('clinic.name') }}</h2>
                 <hr class="my-5 border-slate-300">
 
                 <dl class="space-y-5 text-sm">
@@ -94,38 +94,38 @@
                         <svg class="mt-0.5 size-4 shrink-0 text-slate-900" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
                         <div>
                             <dt class="text-xs font-semibold uppercase text-slate-600">Address</dt>
-                            <dd class="mt-0.5 text-slate-900">PELCO Mabalacat, beside Puregold Mabalacat, MacArthur Highway, Mabalacat, Pampanga</dd>
+                            <dd class="mt-0.5 text-slate-900">{{ config('clinic.address') }}</dd>
                         </div>
                     </div>
                     <div class="flex gap-3">
                         <svg class="mt-0.5 size-4 shrink-0 text-slate-900" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.4-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
                         <div>
                             <dt class="text-xs font-semibold uppercase text-slate-600">Inquiries &amp; Appointments</dt>
-                            <dd class="mt-0.5 text-base font-semibold text-slate-900"><a href="tel:+639192561124">(0919) 256-1124</a></dd>
+                            <dd class="mt-0.5 text-base font-semibold text-slate-900"><a href="tel:{{ config('clinic.phone_link') }}">{{ config('clinic.phone') }}</a></dd>
                         </div>
                     </div>
                     <div class="flex gap-3">
                         <svg class="mt-0.5 size-4 shrink-0 text-slate-900" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
                         <div>
                             <dt class="text-xs font-semibold uppercase text-slate-600">Clinic Hours</dt>
-                            <dd class="mt-0.5 text-slate-900">Monday to Saturday: 8:00 AM – 5:00 PM</dd>
+                            <dd class="mt-0.5 text-slate-900">{{ \App\Support\Clinic::hoursSummary() }}</dd>
                         </div>
                     </div>
                     <div class="flex gap-3">
                         <svg class="mt-0.5 size-4 shrink-0 text-slate-900" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
                         <div>
                             <dt class="text-xs font-semibold uppercase text-slate-600">Facebook</dt>
-                            <dd class="mt-0.5 font-semibold text-slate-900"><a href="https://www.facebook.com/petclinic07" target="_blank" rel="noopener">www.facebook.com/petclinic07</a></dd>
+                            <dd class="mt-0.5 font-semibold text-slate-900"><a href="{{ config('clinic.facebook') }}" target="_blank" rel="noopener">{{ config('clinic.facebook_label') }}</a></dd>
                         </div>
                     </div>
                 </dl>
             </aside>
         </div>
     </section>
-    <section class="border-b border-slate-200 bg-slate-50">
+    <section class="border-b border-slate-200 bg-brand-light/40">
         <div class="mx-auto max-w-[78rem] px-6 py-20 lg:px-10">
-            <p class="text-xs font-semibold uppercase tracking-wide text-slate-600">Clinic Capabilities</p>
-            <h2 class="mt-2 text-3xl font-bold tracking-tight text-slate-900">Our Veterinary Services</h2>
+            <p class="text-xs font-semibold uppercase tracking-wide text-accent">Clinic Capabilities</p>
+            <h2 class="mt-2 text-3xl font-bold tracking-tight text-brand-dark">Our Veterinary Services</h2>
             <p class="mt-2 text-slate-600">Below is a comprehensive guide to the physical and technical capabilities available.</p>
 
             <div class="mt-10 grid border border-slate-300 bg-white lg:grid-cols-[21rem_1fr]" data-service-tabs>
@@ -139,14 +139,14 @@
                             aria-controls="service-panel-{{ $i }}"
                             aria-selected="{{ $i === 0 ? 'true' : 'false' }}"
                             data-tab="{{ $i }}"
-                            class="border-b border-l-8 border-b-slate-300 border-l-transparent px-6 py-5 text-left text-slate-700 hover:bg-slate-50 aria-selected:border-l-slate-500 aria-selected:font-semibold aria-selected:text-slate-900"
+                            class="border-b border-l-8 border-b-slate-300 border-l-transparent px-6 py-5 text-left text-slate-700 hover:bg-brand-light/40 aria-selected:border-l-slate-500 aria-selected:font-semibold aria-selected:text-slate-900"
                         >{{ $service['title'] }}</button>
                     @endforeach
                     <div class="hidden flex-1 lg:block"></div>
                 </div>
 
                 {{-- Panels --}}
-                <div class="bg-slate-100">
+                <div class="bg-brand-light/70">
                     @foreach ($services as $i => $service)
                         <div
                             role="tabpanel"
@@ -158,7 +158,7 @@
                             <div>
                                 <div class="flex items-center gap-5">
                                     <div class="size-20 shrink-0 overflow-hidden rounded-full"><x-image-placeholder class="h-full rounded-full" /></div>
-                                    <h2 class="border-b border-slate-400 pb-3 text-2xl font-bold leading-tight text-slate-600">{{ $service['title'] }}</h2>
+                                    <h2 class="text-brand-dark border-b border-slate-400 pb-3 text-2xl font-bold leading-tight text-slate-600">{{ $service['title'] }}</h2>
                                 </div>
 
                                 <div class="mt-8 space-y-3 text-sm leading-relaxed text-slate-600">
@@ -188,13 +188,13 @@
                                     <p class="text-xs font-semibold uppercase tracking-wide text-slate-700">Book online</p>
                                     <div class="mt-3 space-y-2">
                                         @foreach ($bookable as $slug => $bookableService)
-                                            <a href="{{ route('book.create', $slug) }}" class="flex items-center justify-between bg-slate-800 px-5 py-3 text-sm font-semibold text-white hover:bg-slate-700">
+                                            <a href="{{ route('book.create', $slug) }}" class="flex items-center justify-between bg-brand-dark px-5 py-3 text-sm font-semibold text-white hover:bg-brand-dark">
                                                 <span>{{ $bookableService['title'] }}</span>
                                                 <span aria-hidden="true">→</span>
                                             </a>
                                         @endforeach
                                     </div>
-                                    <p class="mt-4 text-xs text-slate-600">Prefer to talk to someone? Call <a href="tel:+639192561124" class="font-semibold text-slate-900 underline">(0919) 256-1124</a>.</p>
+                                    <p class="mt-4 text-xs text-slate-600">Prefer to talk to someone? Call <a href="tel:{{ config('clinic.phone_link') }}" class="font-semibold text-slate-900 underline">{{ config('clinic.phone') }}</a>.</p>
                                 </div>
                             </div>
                         </div>
@@ -207,8 +207,8 @@
     {{-- Comprehensive Primary Care --}}
     <section class="bg-white">
         <div class="mx-auto max-w-[78rem] px-6 py-20 lg:px-10">
-            <p class="text-xs font-semibold uppercase tracking-wide text-slate-600">Standards of Medical Excellence</p>
-            <h2 class="mt-2 text-3xl font-bold tracking-tight text-slate-900">Comprehensive Primary Care</h2>
+            <p class="text-xs font-semibold uppercase tracking-wide text-accent">Standards of Medical Excellence</p>
+            <h2 class="mt-2 text-3xl font-bold tracking-tight text-brand-dark">Comprehensive Primary Care</h2>
             <p class="mt-2 text-slate-600">Our clinic focuses on six vital pillars of day-to-day pet wellness. Here is what to expect during a medical visit:</p>
 
             <dl class="mt-10 grid gap-x-16 gap-y-8 md:grid-cols-2">

@@ -22,7 +22,7 @@ class EventNotifier
     public static function signedUp(Post $event, PetOwner $owner, array $petNames, ?string $ticket = null): void
     {
         self::deliver($event, $owner, 'signed_up', $petNames, [], sprintf(
-            'Petpertise: %s %s signed up for %s on %s, %s, %s.%s To cancel, open the event page before it starts or call %s.',
+            config('clinic.short_name') . ': %s %s signed up for %s on %s, %s, %s.%s To cancel, open the event page before it starts or call %s.',
             implode(', ', $petNames), count($petNames) === 1 ? 'is' : 'are', $event->title,
             self::day($event), $event->time_label, $event->location,
             $ticket ? " Your ID: {$ticket}. Show it at the event." : '',
@@ -34,7 +34,7 @@ class EventNotifier
     public static function ownerCancelled(Post $event, PetOwner $owner, array $petNames): void
     {
         self::deliver($event, $owner, 'owner_cancelled', $petNames, [], sprintf(
-            'Petpertise: your sign-up for %s (%s, %s) was cancelled and the %s released.',
+            config('clinic.short_name') . ': your sign-up for %s (%s, %s) was cancelled and the %s released.',
             implode(', ', $petNames), $event->title, self::day($event), count($petNames) === 1 ? 'place was' : 'places were',
         ));
     }
@@ -46,7 +46,7 @@ class EventNotifier
         $owner = $registration->pet->owner;
 
         self::deliver($event, $owner, 'removed', [$registration->pet->pet_name], [], sprintf(
-            'Petpertise: the clinic removed %s from %s on %s. Questions? Call %s.',
+            config('clinic.short_name') . ': the clinic removed %s from %s on %s. Questions? Call %s.',
             $registration->pet->pet_name, $event->title, self::day($event), config('clinic.phone'),
         ));
     }
@@ -63,7 +63,7 @@ class EventNotifier
 
         self::eachOwner($registrations, function (PetOwner $owner, array $pets) use ($event, $changes, $now) {
             self::deliver($event, $owner, 'changed', $pets, $changes, sprintf(
-                'Petpertise: %s was updated. It is now %s. If this no longer suits you, cancel your sign-up on the event page or call %s.',
+                config('clinic.short_name') . ': %s was updated. It is now %s. If this no longer suits you, cancel your sign-up on the event page or call %s.',
                 $event->title, $now, config('clinic.phone'),
             ));
         });
@@ -74,7 +74,7 @@ class EventNotifier
     {
         self::eachOwner($registrations, function (PetOwner $owner, array $pets) use ($event) {
             self::deliver($event, $owner, 'cancelled', $pets, [], sprintf(
-                'Petpertise: %s on %s was cancelled by the clinic. Your sign-up (%s) is closed. Questions? Call %s.',
+                config('clinic.short_name') . ': %s on %s was cancelled by the clinic. Your sign-up (%s) is closed. Questions? Call %s.',
                 $event->title, self::day($event), implode(', ', $pets), config('clinic.phone'),
             ));
         });

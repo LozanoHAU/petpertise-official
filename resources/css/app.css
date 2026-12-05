@@ -7,3 +7,47 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+/*
+ * Clinic brand colours. The real values come from config/clinic.php ('colors') and are printed into
+ * the page <head> by the layout, so another clinic only edits the config. These are the fallbacks.
+ */
+:root {
+    --clinic-primary: #2581cb;
+    --clinic-accent: #ff2525;
+}
+
+@theme inline {
+    --color-brand: var(--clinic-primary);
+    --color-brand-dark: color-mix(in oklab, var(--clinic-primary) 78%, black);
+    --color-brand-light: color-mix(in oklab, var(--clinic-primary) 12%, white);
+    --color-accent: var(--clinic-accent);
+    --color-accent-dark: color-mix(in oklab, var(--clinic-accent) 82%, black);
+    --color-accent-light: color-mix(in oklab, var(--clinic-accent) 10%, white);
+}
+
+@layer components {
+    /* Blue-to-red brand gradient used by the hero, menu and footer bar */
+    .bg-brand-gradient {
+        background-image: linear-gradient(90deg, var(--clinic-primary) 0%, var(--clinic-primary) 22%, color-mix(in oklab, var(--clinic-primary) 50%, var(--clinic-accent)) 60%, color-mix(in oklab, var(--clinic-accent) 85%, black) 100%);
+    }
+
+    /* Scattered paw prints for a decorative layer: <div class="paw-pattern absolute inset-0 text-white/10" aria-hidden="true">.
+       Their colour follows the element's text colour. */
+    .paw-pattern {
+        pointer-events: none;
+        background-color: currentColor;
+        -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg transform='translate(20 20) rotate(-18 50 50)'%3E%3Cellipse cx='50' cy='66' rx='21' ry='17'/%3E%3Cellipse cx='26' cy='42' rx='8' ry='11' transform='rotate(-25 26 42)'/%3E%3Cellipse cx='42' cy='27' rx='8' ry='11'/%3E%3Cellipse cx='58' cy='27' rx='8' ry='11'/%3E%3Cellipse cx='74' cy='42' rx='8' ry='11' transform='rotate(25 74 42)'/%3E%3C/g%3E%3Cg transform='translate(120 115) scale(.75) rotate(22 50 50)'%3E%3Cellipse cx='50' cy='66' rx='21' ry='17'/%3E%3Cellipse cx='26' cy='42' rx='8' ry='11' transform='rotate(-25 26 42)'/%3E%3Cellipse cx='42' cy='27' rx='8' ry='11'/%3E%3Cellipse cx='58' cy='27' rx='8' ry='11'/%3E%3Cellipse cx='74' cy='42' rx='8' ry='11' transform='rotate(25 74 42)'/%3E%3C/g%3E%3C/svg%3E");
+        mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg transform='translate(20 20) rotate(-18 50 50)'%3E%3Cellipse cx='50' cy='66' rx='21' ry='17'/%3E%3Cellipse cx='26' cy='42' rx='8' ry='11' transform='rotate(-25 26 42)'/%3E%3Cellipse cx='42' cy='27' rx='8' ry='11'/%3E%3Cellipse cx='58' cy='27' rx='8' ry='11'/%3E%3Cellipse cx='74' cy='42' rx='8' ry='11' transform='rotate(25 74 42)'/%3E%3C/g%3E%3Cg transform='translate(120 115) scale(.75) rotate(22 50 50)'%3E%3Cellipse cx='50' cy='66' rx='21' ry='17'/%3E%3Cellipse cx='26' cy='42' rx='8' ry='11' transform='rotate(-25 26 42)'/%3E%3Cellipse cx='42' cy='27' rx='8' ry='11'/%3E%3Cellipse cx='58' cy='27' rx='8' ry='11'/%3E%3Cellipse cx='74' cy='42' rx='8' ry='11' transform='rotate(25 74 42)'/%3E%3C/g%3E%3C/svg%3E");
+        -webkit-mask-size: 220px;
+        mask-size: 220px;
+    }
+
+    /* Horizontal swipe row on phones (home page gallery) */
+    .no-scrollbar {
+        scrollbar-width: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+}

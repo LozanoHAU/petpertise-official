@@ -64,28 +64,28 @@
         ],
     ];
 
-    $mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' . urlencode(config('clinic.address'));
+    $mapsUrl = \App\Support\Clinic::directionsUrl();
 @endphp
 
 <x-layouts.app title="About Us">
 
     {{-- ============ HERO ============ --}}
-    <section class="border-b border-slate-300">
+    <section class="border-b border-slate-300 bg-gradient-to-b from-brand-light via-white to-white">
         <div class="mx-auto grid max-w-6xl gap-12 px-6 py-20 lg:grid-cols-[1.5fr_1fr] lg:items-end">
             <div>
-                <h1 class="max-w-2xl text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">Care for every pet in Mabalacat, from the first vaccine to the senior check-up.</h1>
+                <h1 class="text-brand-dark max-w-2xl text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">Care for every pet in {{ config('clinic.city') }}, from the first vaccine to the senior check-up.</h1>
                 <p class="mt-6 max-w-xl text-base leading-relaxed text-slate-600">
-                    {{ config('clinic.name') }} is a neighborhood veterinary clinic. Petpertise is how you book visits, keep your pet's records and see what each visit involved, all in one place.
+                    {{ config('clinic.name') }} is a neighborhood veterinary clinic. This website is how you book visits, keep your pet's records and see what each visit involved, all in one place.
                 </p>
                 <div class="mt-8 flex flex-wrap gap-3">
-                    <a href="{{ route('services') }}" class="rounded-sm bg-slate-900 px-8 py-4 text-xs font-bold uppercase tracking-wider text-white hover:bg-slate-800">Book a visit</a>
+                    <a href="{{ route('services') }}" class="rounded-md bg-accent px-8 py-4 text-xs font-bold uppercase tracking-wider text-white hover:bg-accent-dark">Book a visit</a>
                     @if ($team->isNotEmpty())
-                        <a href="#team" class="rounded-sm border border-slate-900 px-8 py-4 text-xs font-bold uppercase tracking-wider hover:bg-slate-50">Meet the team</a>
+                        <a href="#team" class="rounded-md border border-brand px-8 py-4 text-xs font-bold uppercase tracking-wider hover:bg-brand-light/40">Meet the team</a>
                     @endif
                 </div>
             </div>
 
-            <div class="border-2 border-slate-900 bg-white p-6">
+            <div class="border-2 border-brand bg-white p-6">
                 <p class="flex items-center gap-2.5 text-sm font-bold" aria-live="polite">
                     <span id="open-dot" class="size-2.5 shrink-0 rounded-full bg-slate-400"></span>
                     <span id="open-text">{{ $todayRow && $todayRow['open'] ? 'Open today ' . $todayRow['label'] : 'Closed today' }}</span>
@@ -106,7 +106,7 @@
 
     {{-- ============ NUMBERS (only real ones, hidden while the clinic has none) ============ --}}
     @if ($stats->isNotEmpty())
-        <section class="border-b border-slate-300 bg-slate-50">
+        <section class="border-b border-slate-300 bg-brand-light/40">
             <dl class="mx-auto max-w-6xl divide-y divide-slate-300 px-6 sm:flex sm:divide-x sm:divide-y-0">
                 @foreach ($stats as $stat)
                     <div class="flex flex-col-reverse py-8 sm:flex-1 sm:px-8 sm:first:pl-0">
@@ -121,16 +121,16 @@
     {{-- ============ HOW A VISIT WORKS (the interactive trail) ============ --}}
     <section id="visit" class="border-b border-slate-300">
         <div class="mx-auto max-w-6xl px-6 py-16">
-            <h2 class="text-3xl font-extrabold tracking-tight">How a visit works</h2>
+            <h2 class="text-brand-dark text-3xl font-extrabold tracking-tight">How a visit works</h2>
             <p class="mt-3 max-w-lg text-sm leading-relaxed text-slate-500">Five steps from booking to records. Pick a step, or use the arrow keys, to follow your pet along the trail.</p>
 
             <div class="relative mt-10 pt-9" data-trail>
                 {{-- the line and how far along it we are --}}
                 <div class="absolute left-[10%] right-[10%] top-[calc(3.5rem-1px)] h-0.5 bg-slate-300" aria-hidden="true"></div>
-                <div class="absolute left-[10%] top-[calc(3.5rem-1px)] h-0.5 bg-slate-900 transition-[width] duration-500 motion-reduce:transition-none" style="width: 0%" data-fill aria-hidden="true"></div>
+                <div class="absolute left-[10%] top-[calc(3.5rem-1px)] h-0.5 bg-brand transition-[width] duration-500 motion-reduce:transition-none" style="width: 0%" data-fill aria-hidden="true"></div>
 
                 {{-- the paw that walks the trail --}}
-                <svg viewBox="0 0 24 24" class="pointer-events-none absolute top-0 size-6 -translate-x-1/2 fill-slate-900 transition-[left] duration-500 motion-reduce:transition-none" style="left: 10%" data-paw aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="pointer-events-none absolute top-0 size-6 -translate-x-1/2 fill-brand transition-[left] duration-500 motion-reduce:transition-none" style="left: 10%" data-paw aria-hidden="true">
                     <ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/>
                     <circle cx="4.8" cy="10.5" r="2.3"/>
                     <circle cx="9.6" cy="5.8" r="2.3"/>
@@ -144,7 +144,7 @@
                                 aria-selected="{{ $loop->first ? 'true' : 'false' }}" tabindex="{{ $loop->first ? '0' : '-1' }}"
                                 data-state="{{ $loop->first ? 'current' : 'todo' }}"
                                 class="group flex flex-col items-center gap-2.5 px-1 text-center focus-visible:outline-none">
-                            <span class="relative z-10 flex size-10 items-center justify-center rounded-full border-2 border-slate-300 bg-white text-sm font-bold text-slate-400 transition-colors group-hover:border-slate-900 group-focus-visible:ring-2 group-focus-visible:ring-slate-900 group-focus-visible:ring-offset-2 group-data-[state=current]:border-slate-900 group-data-[state=current]:text-slate-900 group-data-[state=done]:border-slate-900 group-data-[state=done]:bg-slate-900 group-data-[state=done]:text-white">{{ $loop->iteration }}</span>
+                            <span class="relative z-10 flex size-10 items-center justify-center rounded-full border-2 border-slate-300 bg-white text-sm font-bold text-slate-400 transition-colors group-hover:border-brand group-focus-visible:ring-2 group-focus-visible:ring-brand group-focus-visible:ring-offset-2 group-data-[state=current]:border-brand group-data-[state=current]:text-slate-900 group-data-[state=done]:border-brand group-data-[state=done]:bg-brand group-data-[state=done]:text-white">{{ $loop->iteration }}</span>
                             <span class="hidden text-xs font-semibold text-slate-400 group-data-[state=current]:text-slate-900 group-data-[state=done]:text-slate-900 sm:block">{{ $step['title'] }}</span>
                         </button>
                     @endforeach
@@ -158,13 +158,13 @@
                             <h3 class="text-xl font-extrabold tracking-tight">{{ $loop->iteration }}. {{ $step['title'] }}</h3>
                             <p class="mt-3 max-w-lg text-sm leading-relaxed text-slate-600">{{ $step['body'] }}</p>
                         </div>
-                        <p class="self-start border-l-2 border-slate-900 bg-slate-50 px-4 py-3 text-xs leading-relaxed text-slate-600">{{ $step['tip'] }}</p>
+                        <p class="self-start border-l-2 border-brand bg-brand-light/40 px-4 py-3 text-xs leading-relaxed text-slate-600">{{ $step['tip'] }}</p>
                     </div>
                 @endforeach
 
                 <div class="flex items-center justify-between border-t border-slate-300 px-6 py-4 md:px-8">
-                    <button type="button" data-step-prev class="rounded-sm border border-slate-900 px-5 py-2 text-[11px] font-bold uppercase tracking-wider hover:bg-slate-50 disabled:cursor-not-allowed disabled:border-slate-200 disabled:text-slate-300 disabled:hover:bg-white">Back</button>
-                    <button type="button" data-step-next class="rounded-sm bg-slate-900 px-5 py-2 text-[11px] font-bold uppercase tracking-wider text-white hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400 disabled:hover:bg-slate-200">Next step</button>
+                    <button type="button" data-step-prev class="rounded-md border border-brand px-5 py-2 text-[11px] font-bold uppercase tracking-wider hover:bg-brand-light/40 disabled:cursor-not-allowed disabled:border-slate-200 disabled:text-slate-300 disabled:hover:bg-white">Back</button>
+                    <button type="button" data-step-next class="rounded-md bg-brand px-5 py-2 text-[11px] font-bold uppercase tracking-wider text-white hover:bg-brand-dark disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400 disabled:hover:bg-slate-200">Next step</button>
                 </div>
             </div>
         </div>
@@ -172,16 +172,16 @@
 
     {{-- ============ WHAT WE DO (real services, grouped by category) ============ --}}
     @if ($categories->isNotEmpty())
-        <section class="border-b border-slate-300 bg-slate-50">
+        <section class="border-b border-slate-300 bg-brand-light/40">
             <div class="mx-auto max-w-6xl px-6 py-16">
-                <h2 class="text-3xl font-extrabold tracking-tight">What we do</h2>
+                <h2 class="text-brand-dark text-3xl font-extrabold tracking-tight">What we do</h2>
                 <p class="mt-3 max-w-lg text-sm leading-relaxed text-slate-500">Every service below can be booked online. Open one to see what it includes.</p>
 
                 <div role="tablist" aria-label="Service categories" class="mt-8 flex flex-wrap gap-2">
                     @foreach ($categories as $name => $items)
                         <button type="button" role="tab" id="cat-tab-{{ $loop->index }}" aria-controls="cat-panel-{{ $loop->index }}"
                                 aria-selected="{{ $loop->first ? 'true' : 'false' }}" data-cat-tab
-                                class="border border-slate-300 bg-white px-4 py-2 text-xs font-semibold hover:border-slate-900 aria-selected:border-slate-900 aria-selected:bg-slate-900 aria-selected:text-white">{{ $name }}</button>
+                                class="border border-slate-300 bg-white px-4 py-2 text-xs font-semibold hover:border-brand aria-selected:border-brand aria-selected:bg-brand aria-selected:text-white">{{ $name }}</button>
                     @endforeach
                 </div>
 
@@ -195,7 +195,7 @@
                                 </div>
                                 <div class="flex items-center gap-4 md:justify-end">
                                     <span class="text-xs text-slate-500">{{ $service['duration'] }}</span>
-                                    <a href="{{ route('book.create', $service['slug']) }}" class="rounded-sm border border-slate-900 px-5 py-2 text-[11px] font-bold uppercase tracking-wider hover:bg-slate-900 hover:text-white">Book</a>
+                                    <a href="{{ route('book.create', $service['slug']) }}" class="rounded-md border border-brand px-5 py-2 text-[11px] font-bold uppercase tracking-wider hover:bg-brand hover:text-white">Book</a>
                                 </div>
                             </div>
                         @endforeach
@@ -209,7 +209,7 @@
     <section class="border-b border-slate-300">
         <div class="mx-auto grid max-w-6xl gap-10 px-6 py-16 lg:grid-cols-[1fr_1.6fr]">
             <div>
-                <h2 class="text-3xl font-extrabold tracking-tight">Good to know</h2>
+                <h2 class="text-brand-dark text-3xl font-extrabold tracking-tight">Good to know</h2>
                 <p class="mt-3 max-w-xs text-sm leading-relaxed text-slate-500">Quick answers before your first visit. Still stuck? Call us on <a href="tel:{{ config('clinic.phone_link') }}" class="font-semibold underline underline-offset-4">{{ $phone }}</a>.</p>
             </div>
 
@@ -239,14 +239,14 @@
 
     {{-- ============ TEAM (from the staff table: name and role only) ============ --}}
     @if ($team->isNotEmpty())
-        <section id="team" class="border-b border-slate-300 bg-slate-50">
+        <section id="team" class="border-b border-slate-300 bg-brand-light/40">
             <div class="mx-auto max-w-6xl px-6 py-16">
-                <h2 class="text-3xl font-extrabold tracking-tight">The people looking after your pet</h2>
+                <h2 class="text-brand-dark text-3xl font-extrabold tracking-tight">The people looking after your pet</h2>
 
                 <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     @foreach ($team as $member)
                         <li class="flex items-center gap-4 border border-slate-300 bg-white p-4">
-                            <span class="flex size-12 shrink-0 items-center justify-center rounded-sm bg-slate-900 text-lg font-bold text-white" aria-hidden="true">{{ mb_strtoupper(mb_substr($member->full_name, 0, 1)) }}</span>
+                            <span class="flex size-12 shrink-0 items-center justify-center rounded-md bg-brand text-lg font-bold text-white" aria-hidden="true">{{ mb_strtoupper(mb_substr($member->full_name, 0, 1)) }}</span>
                             <div class="min-w-0">
                                 <p class="truncate text-sm font-bold">{{ $member->full_name }}</p>
                                 <p class="mt-0.5 text-xs text-slate-500">{{ $member->role }}</p>
@@ -262,20 +262,20 @@
     <section class="border-b border-slate-300">
         <div class="mx-auto grid max-w-6xl gap-12 px-6 py-16 lg:grid-cols-2">
             <div>
-                <h2 class="text-3xl font-extrabold tracking-tight">Find us</h2>
+                <h2 class="text-brand-dark text-3xl font-extrabold tracking-tight">Find us</h2>
                 <p class="mt-4 max-w-sm text-sm leading-relaxed text-slate-600">{{ config('clinic.address') }}</p>
                 <p class="mt-4 text-sm">Call <a href="tel:{{ config('clinic.phone_link') }}" class="font-semibold underline underline-offset-4 hover:text-slate-600">{{ $phone }}</a></p>
-                <a href="{{ $mapsUrl }}" target="_blank" rel="noopener" class="mt-8 inline-block rounded-sm border border-slate-900 px-6 py-3 text-[11px] font-bold uppercase tracking-wider hover:bg-slate-50">Get directions</a>
+                <a href="{{ $mapsUrl }}" target="_blank" rel="noopener" class="mt-8 inline-block rounded-md border border-brand px-6 py-3 text-[11px] font-bold uppercase tracking-wider hover:bg-brand-light/40">Get directions</a>
             </div>
 
             <div>
-                <h2 class="text-sm font-bold">Opening hours</h2>
+                <h2 class="text-brand-dark text-sm font-bold">Opening hours</h2>
                 <table class="mt-4 w-full border border-slate-300 text-left text-sm">
                     <tbody>
                         @foreach ($hours as $row)
                             <tr @class([
                                 'border-b border-slate-200 last:border-0',
-                                'bg-slate-900 text-white' => $row['weekday'] === $todayWeekday,
+                                'bg-brand text-white' => $row['weekday'] === $todayWeekday,
                                 'text-slate-400' => ! $row['open'] && $row['weekday'] !== $todayWeekday,
                             ])>
                                 <th scope="row" class="px-4 py-3 font-semibold">
@@ -298,13 +298,13 @@
     </section>
 
     {{-- ============ CTA ============ --}}
-    <section class="bg-slate-900 text-white">
+    <section class="bg-brand text-white">
         <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-6 py-14">
             <div>
-                <h2 class="text-3xl font-extrabold tracking-tight">Ready when you are.</h2>
-                <p class="mt-2 text-sm text-slate-300">Pick a service and a time. It takes a couple of minutes.</p>
+                <h2 class="text-3xl font-extrabold tracking-tight text-white">Ready when you are.</h2>
+                <p class="mt-2 text-sm text-white/85">Pick a service and a time. It takes a couple of minutes.</p>
             </div>
-            <a href="{{ route('services') }}" class="rounded-sm bg-white px-8 py-4 text-xs font-bold uppercase tracking-wider text-slate-900 hover:bg-slate-100">Book a visit</a>
+            <a href="{{ route('services') }}" class="rounded-md bg-accent px-8 py-4 text-xs font-bold uppercase tracking-wider text-white shadow-md hover:bg-accent-dark">Book a visit</a>
         </div>
     </section>
 

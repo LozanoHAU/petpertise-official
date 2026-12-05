@@ -1,17 +1,17 @@
 @php
-    $inputClass = 'mt-1.5 w-full rounded-sm border border-slate-300 bg-white px-3.5 py-3 text-sm placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900';
+    $inputClass = 'mt-1.5 w-full rounded-md border border-slate-300 bg-white px-3.5 py-3 text-sm placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand';
     $labelClass = 'block text-[11px] font-bold uppercase tracking-wider text-slate-500';
     $error = fn (string $f) => $errors->has($f) ? '<p class="mt-1.5 text-xs font-medium text-red-600">' . e($errors->first($f)) . '</p>' : '';
 @endphp
 
 <x-layouts.app title="Add a Pet">
-    <section class="border-b border-slate-300 bg-slate-50">
+    <section class="border-b border-slate-300 bg-gradient-to-b from-brand-light via-white to-white">
         <div class="mx-auto max-w-2xl px-6 py-16">
-            <a href="{{ route('pets.index') }}" class="text-xs font-semibold text-slate-500 hover:text-slate-900">&larr; Back to My Pets</a>
+            <a href="{{ route('pets.index') }}" class="text-xs font-semibold text-slate-500 hover:text-brand">&larr; Back to My Pets</a>
 
             <div class="mt-4 border border-slate-300 bg-white p-8 sm:p-10">
                 <p class="{{ $labelClass }}">Pet registration</p>
-                <h1 class="mt-2 text-3xl font-extrabold tracking-tight">Add a pet</h1>
+                <h1 class="text-brand-dark mt-2 text-3xl font-extrabold tracking-tight">Add a pet</h1>
 
                 <form method="POST" action="{{ route('pets.store') }}" enctype="multipart/form-data" class="mt-8 space-y-5">
                     @csrf
@@ -76,12 +76,12 @@
                         </div>
                         <div>
                             <label for="photo" class="{{ $labelClass }}">Photo <span class="font-normal normal-case">(optional)</span></label>
-                            <input id="photo" type="file" name="photo" accept="image/png,image/jpeg,image/webp" class="{{ $inputClass }} file:mr-3 file:border-0 file:bg-slate-100 file:px-3 file:py-1 file:text-xs file:font-semibold">
+                            <input id="photo" type="file" name="photo" accept="image/png,image/jpeg,image/webp" class="{{ $inputClass }} file:mr-3 file:border-0 file:bg-brand-light/70 file:px-3 file:py-1 file:text-xs file:font-semibold">
                             {!! $error('photo') !!}
                         </div>
                     </div>
 
-                    <button type="submit" class="w-full rounded-sm bg-slate-900 px-6 py-4 text-xs font-bold uppercase tracking-wider text-white hover:bg-slate-800">
+                    <button type="submit" class="w-full rounded-md bg-brand px-6 py-4 text-xs font-bold uppercase tracking-wider text-white hover:bg-brand-dark">
                         Save Pet
                     </button>
                 </form>

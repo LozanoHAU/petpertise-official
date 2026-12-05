@@ -1,10 +1,10 @@
 @php
-    $inputClass = 'mt-1.5 w-full rounded-sm border border-slate-300 bg-white px-3 py-2.5 text-sm placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900 disabled:bg-slate-100 disabled:text-slate-400';
-    $filterBase = 'rounded-sm border border-slate-300 bg-white py-3 text-sm placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900';
+    $inputClass = 'mt-1.5 w-full rounded-md border border-slate-300 bg-white px-3 py-2.5 text-sm placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand disabled:bg-brand-light/70 disabled:text-slate-400';
+    $filterBase = 'rounded-md border border-slate-300 bg-white py-3 text-sm placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand';
     $labelClass = 'block text-[11px] font-bold uppercase tracking-wider text-slate-500';
     $icon = 'size-5 fill-none stroke-current stroke-[1.75]';
-    $btnDark = 'rounded-sm bg-slate-900 px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-slate-800';
-    $btnLine = 'rounded-sm border border-slate-900 px-6 py-3.5 text-xs font-bold uppercase tracking-wider hover:bg-slate-50';
+    $btnDark = 'rounded-md bg-brand px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-brand-dark';
+    $btnLine = 'rounded-md border border-brand px-6 py-3.5 text-xs font-bold uppercase tracking-wider hover:bg-brand-light/40';
     $path = parse_url(route('staff.transactions'), PHP_URL_PATH);
     $today = today()->toDateString();
     $money = fn ($n) => '₱' . number_format((float) $n, 2);
@@ -54,7 +54,7 @@
         . '<input type="text" name="items[x' . $idx . '][name]" value="' . e($name) . '" maxlength="120" required placeholder="Service name" aria-label="Other service name" data-name class="' . $filterBase . ' min-w-0 flex-1 px-3 py-2">'
         . '<div class="relative w-36"><span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-slate-500">₱</span>'
         . '<input type="number" name="items[x' . $idx . '][price]" value="' . e($price) . '" step="0.01" min="0" max="999999.99" required placeholder="0.00" aria-label="Price" data-price class="' . $filterBase . ' w-full py-2 pl-7 pr-3 text-right"></div>'
-        . '<button type="button" data-remove class="text-xs font-bold uppercase tracking-wider text-slate-500 underline underline-offset-4 hover:text-slate-900">Remove</button>'
+        . '<button type="button" data-remove class="text-xs font-bold uppercase tracking-wider text-slate-500 underline underline-offset-4 hover:text-brand">Remove</button>'
         . '</div>'
     );
 
@@ -83,15 +83,15 @@
     <section class="mx-auto max-w-6xl px-6 pb-12 pt-14">
         <div class="flex flex-wrap items-end justify-between gap-6">
             <div>
-                <p class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <p class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-accent">
                     <span class="inline-block size-2 border border-slate-500"></span>Financial records
                 </p>
-                <h1 class="mt-5 text-5xl font-extrabold tracking-tight">Service Transactions</h1>
+                <h1 class="text-brand-dark mt-5 text-5xl font-extrabold tracking-tight">Service Transactions</h1>
                 <p class="mt-2 max-w-2xl text-slate-500">Record the services rendered after a visit and the total to be paid at the clinic counter. Payments are not taken in this system.</p>
             </div>
 
             <a href="{{ route('staff.transactions', ['record' => 1]) }}" data-spa
-                class="flex items-center gap-2 rounded-sm bg-slate-900 px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-slate-800">
+                class="flex items-center gap-2 rounded-md bg-brand px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-brand-dark">
                 <svg viewBox="0 0 24 24" class="{{ $icon }} size-4" aria-hidden="true">{!! $icons['plus'] !!}</svg>
                 Record transaction
             </a>
@@ -99,7 +99,7 @@
 
         <div id="tx-flash">
             @if (session('status'))
-                <div class="mt-6 border border-slate-300 bg-slate-50 px-4 py-3 text-sm" role="status">{{ session('status') }}</div>
+                <div class="mt-6 border border-slate-300 bg-brand-light/40 px-4 py-3 text-sm" role="status">{{ session('status') }}</div>
             @endif
             @if (session('warning'))
                 <div class="mt-4 border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="alert">{{ session('warning') }}</div>
@@ -139,7 +139,7 @@
                                     @if ($mode === 'edit')
                                         @php $appt = $transaction->appointment; @endphp
                                         <p class="{{ $labelClass }}">Appointment</p>
-                                        <p class="mt-1.5 rounded-sm border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm">
+                                        <p class="mt-1.5 rounded-md border border-slate-200 bg-brand-light/40 px-3 py-2.5 text-sm">
                                             {{ $appt->appointment_date->format('M j, Y') }} · {{ $appt->time_label }} · {{ $appt->pet->pet_name }} · {{ $appt->pet->owner->full_name }}
                                         </p>
                                     @else
@@ -177,7 +177,7 @@
                                         @endphp
                                         <div data-row class="flex flex-wrap items-center gap-3 border-b border-slate-200 px-4 py-3 last:border-b-0">
                                             <label class="flex min-w-0 flex-1 items-center gap-3 text-sm font-medium">
-                                                <input type="checkbox" data-pick @checked($on) class="size-4 accent-slate-900">
+                                                <input type="checkbox" data-pick @checked($on) class="size-4 accent-brand">
                                                 <span>{{ $service['name'] }}</span>
                                             </label>
                                             <input type="hidden" name="items[c{{ $i }}][name]" value="{{ $service['name'] }}" data-name @disabled(! $on)>
@@ -185,7 +185,7 @@
                                                 <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-slate-500">₱</span>
                                                 <input type="number" name="items[c{{ $i }}][price]" value="{{ $shown }}" data-default="{{ $default }}"
                                                     step="0.01" min="0" max="999999.99" required placeholder="0.00" aria-label="Price for {{ $service['name'] }}" data-price @disabled(! $on)
-                                                    class="{{ $filterBase }} w-full py-2 pl-7 pr-3 text-right disabled:bg-slate-100 disabled:text-slate-400">
+                                                    class="{{ $filterBase }} w-full py-2 pl-7 pr-3 text-right disabled:bg-brand-light/70 disabled:text-slate-400">
                                             </div>
                                         </div>
                                     @empty
@@ -231,7 +231,7 @@
             @if ($view === 'list')
                 {{-- ============ LIST ============ --}}
                 @if ($pendingCount > 0 && ! $openForm)
-                    <div class="mt-8 flex flex-wrap items-center justify-between gap-3 border border-slate-300 bg-slate-50 px-5 py-4 text-sm">
+                    <div class="mt-8 flex flex-wrap items-center justify-between gap-3 border border-slate-300 bg-brand-light/40 px-5 py-4 text-sm">
                         <p><span class="font-bold">{{ $pendingCount }}</span> completed {{ \Illuminate\Support\Str::plural('appointment', $pendingCount) }} still {{ $pendingCount === 1 ? 'has' : 'have' }} no transaction.</p>
                         <button type="button" data-toggle="tx-form" class="text-xs font-bold uppercase tracking-wider underline underline-offset-4 hover:text-slate-600">Record one now</button>
                     </div>
@@ -254,7 +254,7 @@
                 </form>
 
                 <div id="tx-results" class="mt-6 border border-slate-200 bg-white transition-opacity">
-                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-slate-50 px-5 py-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-brand-light/40 px-5 py-4">
                         <p class="text-sm text-slate-500">
                             {{ $transactions->total() }} {{ \Illuminate\Support\Str::plural('transaction', $transactions->total()) }}{{ $filtersActive ? ' match your filters' : ' recorded' }}
                         </p>
@@ -274,7 +274,7 @@
                     @else
                         <div class="overflow-x-auto">
                             <table class="w-full min-w-[52rem] text-left text-sm">
-                                <thead class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                <thead class="bg-brand-light/40 text-[11px] font-bold uppercase tracking-wider text-slate-500">
                                     <tr>
                                         <th class="px-5 py-4">Date</th>
                                         <th class="px-3 py-4">Owner</th>
@@ -288,7 +288,7 @@
                                 <tbody class="divide-y divide-slate-200 border-t border-slate-200">
                                     @foreach ($transactions as $t)
                                         @php $pet = $t->appointment->pet; @endphp
-                                        <tr class="hover:bg-slate-50">
+                                        <tr class="hover:bg-brand-light/40">
                                             <td class="whitespace-nowrap px-5 py-4">
                                                 <p class="font-medium">{{ $t->transaction_date->format('M j, Y') }}</p>
                                                 <p class="text-xs text-slate-500">{{ $t->code }}</p>
@@ -302,7 +302,7 @@
                                             <td class="whitespace-nowrap px-3 py-4 text-right font-bold">{{ $money($t->total_amount) }}</td>
                                             <td class="px-3 py-4">{{ $t->staff?->full_name ?? 'Removed staff' }}</td>
                                             <td class="px-5 py-4 text-right">
-                                                <a href="{{ route('staff.transactions', ['transaction' => $t->transaction_id]) }}" class="inline-block rounded-sm border border-slate-900 px-4 py-2 text-xs font-bold uppercase tracking-wider hover:bg-slate-100">View</a>
+                                                <a href="{{ route('staff.transactions', ['transaction' => $t->transaction_id]) }}" class="inline-block rounded-md border border-brand px-4 py-2 text-xs font-bold uppercase tracking-wider hover:bg-brand-light/70">View</a>
                                             </td>
                                         </tr>
                                     @endforeach
@@ -311,7 +311,7 @@
                         </div>
                     @endif
 
-                    <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-slate-50 px-5 py-4 text-sm text-slate-500">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-brand-light/40 px-5 py-4 text-sm text-slate-500">
                         <p>
                             @if ($transactions->total())
                                 Showing {{ $transactions->firstItem() }}–{{ $transactions->lastItem() }} of {{ $transactions->total() }}
@@ -340,16 +340,16 @@
                 @endphp
 
                 <div class="mt-8">
-                    <a href="{{ route('staff.transactions') }}" class="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-slate-500 hover:text-slate-900">
+                    <a href="{{ route('staff.transactions') }}" class="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-slate-500 hover:text-brand">
                         <svg viewBox="0 0 24 24" class="{{ $icon }} size-4" aria-hidden="true">{!! $icons['chevron-left'] !!}</svg>Back to transactions
                     </a>
 
                     <div class="mt-5 flex flex-wrap items-end justify-between gap-4">
                         <div>
-                            <p class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                            <p class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-accent">
                                 <span class="inline-block size-2 border border-slate-500"></span>Transaction {{ $transaction->code }}
                             </p>
-                            <h2 class="mt-3 text-4xl font-extrabold tracking-tight">{{ $pet->pet_name }} · {{ $money($transaction->total_amount) }}</h2>
+                            <h2 class="text-brand-dark mt-3 text-4xl font-extrabold tracking-tight">{{ $pet->pet_name }} · {{ $money($transaction->total_amount) }}</h2>
                             <p class="mt-2 text-slate-500">To be paid in person at the clinic counter.</p>
                         </div>
 
@@ -359,14 +359,14 @@
                                 <form method="POST" action="{{ route('staff.transactions.destroy', $transaction) }}">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" data-confirm="Delete transaction {{ $transaction->code }}? This cannot be undone." class="rounded-sm border border-red-300 px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-red-700 hover:bg-red-50">Delete</button>
+                                    <button type="submit" data-confirm="Delete transaction {{ $transaction->code }}? This cannot be undone." class="rounded-md border border-red-300 px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-red-700 hover:bg-red-50">Delete</button>
                                 </form>
                             </div>
                         @endif
                     </div>
 
                     @unless ($canChange)
-                        <p class="mt-4 border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">Only the veterinarian or the staff member who recorded this transaction can edit or delete it.</p>
+                        <p class="mt-4 border border-slate-200 bg-brand-light/40 px-4 py-3 text-sm text-slate-600">Only the veterinarian or the staff member who recorded this transaction can edit or delete it.</p>
                     @endunless
 
                     <div class="mt-8 grid items-start gap-6 xl:grid-cols-2">
@@ -422,7 +422,7 @@
                                         </tr>
                                     @endforeach
                                 </tbody>
-                                <tfoot class="border-t-2 border-slate-900">
+                                <tfoot class="border-t-2 border-brand">
                                     <tr>
                                         <th class="pt-4 text-sm font-bold uppercase tracking-wider">Total</th>
                                         <td class="pt-4 text-right text-xl font-extrabold">{{ $money($transaction->total_amount) }}</td>
@@ -610,12 +610,7 @@
                 var form = e.target;
                 if (!(form instanceof HTMLFormElement) || !form.closest('#tx-main')) return;
 
-                var message = e.submitter && e.submitter.dataset.confirm;
-                if (message && !window.confirm(message)) {
-                    e.preventDefault();
-                    return;
-                }
-
+                // data-confirm questions are asked first by the site-wide dialog (resources/js/app.js)
                 e.preventDefault();
 
                 if (form.id === 'tx-filters') {
